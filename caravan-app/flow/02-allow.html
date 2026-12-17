@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Caravan · 02 Allow</title><link rel="stylesheet" href="../../caravan-character/caravan.css"><link rel="stylesheet" href="../base.css"><style>
+.main{display:flex;flex-direction:column;padding-bottom:28px}
+.main>*{flex-shrink:0}
+.h1 .cv-who{display:inline-block;width:1.25em;vertical-align:-.12em}
+.hero{padding:8px 0 20px}
+.h1.xl{font-size:40px;line-height:1.08}
+.lede{color:var(--ink2);font-size:15px;line-height:1.5;margin:10px 0 0;max-width:330px}
+.ask{margin-top:auto;display:flex;flex-direction:column;gap:12px;padding-top:16px}
+.box{display:flex;gap:8px;align-items:flex-end;border-radius:28px;padding:10px 10px 10px 18px;background:#fff;box-shadow:var(--ring)}
+.box textarea{flex:1;border:0;resize:none;font:16px/1.4 var(--sans);height:48px;outline:0;background:none;color:var(--ink)}
+.box button{width:44px;height:44px;border:0;border-radius:22px;background:var(--ink);color:#fff;font-size:18px;flex:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--g2);background:#fff;font-size:13.5px}
+.who{display:flex;align-items:center;gap:10px;margin-top:22px}
+.stackav{display:flex}.stackav .av{border:2px solid #fff;margin-left:-8px}.stackav .av:first-child{margin-left:0}
+.who small{font-size:13px;color:var(--ink3)}
+.me-msg{align-self:flex-end;max-width:84%;background:var(--ink);color:#fff;border-radius:18px 18px 4px 18px;padding:11px 14px;font-size:14.5px;margin:6px 0 14px}
+.sw{display:flex;align-items:center;gap:12px;min-height:60px;border-top:1px solid var(--line);padding:8px 0;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left}
+.sw .t{flex:1}.sw b{display:block;font-weight:500;font-size:15px}.sw small{color:var(--ink3);font-size:13px}
+.tg{width:44px;height:26px;border-radius:13px;background:var(--ink);position:relative;flex:none}
+.tg::after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:10px;background:#fff}
+.sw[aria-checked=false] .tg{background:#B5B5B5}.sw[aria-checked=false] .tg::after{right:auto;left:3px}
+.foot{margin-top:auto;padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.foot .cta,.foot .ghost{width:100%}
+.note{font:400 12px var(--mono);color:var(--ink3);margin:10px 0 0}
+.person{display:flex;align-items:center;gap:12px;min-height:60px;border-top:1px solid var(--line)}
+.person .t{flex:1}.person b{display:block;font-weight:500}.person small{color:var(--ink3);font-size:13px}
+.add{position:relative;width:44px;height:44px;margin-right:-4px;border:0;background:none;font-size:0;color:transparent}
+.add::after{content:"";position:absolute;inset:12px;border-radius:50%;border:1.5px solid #CFCFCF;background:#fff}
+.add.on::after{border-color:var(--ink2);background:var(--ink2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2 4-4.4' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+.ed b{font-size:16px;font-weight:500;letter-spacing:-.01em}
+.ed small{font-size:13.5px}
+.ed .cn{font-size:13px}
+.ask .chips{gap:6px}
+.hello{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:auto 0;padding:24px 0}
+.hello .h1{font-size:30px}
+body:has(.chat:not(:empty)) .hello{margin:0;padding:18px 0 8px}
+.hello .cv-who{width:104px;margin-bottom:14px}
+.hello .lede{margin:8px auto 0;max-width:290px}
+.does{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.does li{padding:14px 0;border-bottom:1px solid var(--line)}
+.does b{display:block;font-size:15.5px;font-weight:500}.does small{display:block;font-size:13.5px;color:var(--ink3);margin-top:2px;line-height:1.4}
+.chat{display:flex;flex-direction:column;gap:12px;padding-top:16px}.chat:empty{display:none}
+.msg2{display:flex;flex-direction:column;align-items:flex-start;max-width:84%}.msg2.me{align-self:flex-end;align-items:flex-end}
+.nm{font-size:12px;color:var(--ink3);margin:0 4px 4px}.nm.me{align-self:flex-end;margin:6px 4px -2px}
+.msg2 .bb{border-radius:18px;padding:10px 14px;font-size:14.5px;line-height:1.45}
+.msg2.me .bb{background:var(--ink);color:#fff;border-bottom-right-radius:4px}
+.msg2.bot .bb{background:var(--glass-bg);box-shadow:var(--ring);border-bottom-left-radius:4px}
+.bb.typing{display:flex;gap:4px;padding:13px 14px}
+.bb.typing i{width:6px;height:6px;border-radius:50%;background:#B9B2AA;animation:tdot 1s infinite}
+.bb.typing i:nth-child(2){animation-delay:.15s}.bb.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-2px)}}
+body.chatting .ask .chips{display:none}
+.ask .chips{justify-content:center}
+.hello+.chat{margin-top:auto}
+.wait .av{width:32px;height:32px;font-size:12px}
+.host .cv-who{width:84px;margin-bottom:10px}
+.link{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:12px 12px 12px 16px;margin-top:14px}
+.link span{flex:1;font:400 13px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inv{background:var(--card);border-radius:12px;padding:18px;margin-top:4px}
+.inv .row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.inv .row:first-of-type{border-top:0}.inv .row span:first-child{color:var(--ink3)}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;align-items:center;gap:14px;min-height:56px;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;background:#fff;width:100%;text-align:left}
+.opt .t{flex:1}.opt b{display:block;font-weight:500;font-size:15.5px}.opt small{color:var(--ink3);font-size:13px}
+.opt.sel{border:1.5px solid var(--ink);background:#F7F7F5}
+.radio{width:22px;height:22px;border-radius:11px;border:1.5px solid var(--g2);flex:none}
+.opt.sel .radio{border:6px solid var(--ink)}
+.mark{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font-weight:600;font-size:14px;flex:none;background:var(--g1);color:var(--ink2)}
+.see{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.see div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.see b{display:block;font:400 12px var(--mono);color:var(--ink3);margin-bottom:8px}
+.see p{margin:0;font-size:14px;line-height:1.4}
+.prog{display:flex;gap:4px;margin:0 0 6px}.prog i{flex:1;height:3px;background:var(--line)}.prog i.on{background:var(--ink)}
+.wait{display:flex;align-items:center;gap:10px;min-height:56px;border-top:1px solid var(--line)}
+.host{display:flex;flex-direction:column;align-items:center;padding:8px 0 2px}
+.host .big{position:relative;width:88px;height:88px;border-radius:44px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:34px;font-weight:500;margin-bottom:12px;box-shadow:0 6px 20px rgba(24,27,44,.06)}
+.host .big span{position:absolute;right:-2px;bottom:2px;color:var(--ink)}
+.mark img{width:22px;height:22px}
+.mark:has(img){background:#fff;box-shadow:var(--ring)}
+.wait .cv-who{width:40px;flex:none}
+.res{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.srch{display:flex;align-items:center;gap:10px;height:52px;padding:0 8px 0 16px;border-radius:26px;background:#fff;box-shadow:var(--ring);margin:6px 0 12px}
+.srch span{flex:1;font-size:15px}
+.srch small{font:400 12px var(--mono);color:var(--ink3)}
+.host .big span svg{width:24px;height:24px}
+.wait .t{flex:1;font-weight:500}
+</style></head>
+<body><div class="sb" aria-hidden="true"><span>9:41</span><span class="sbi"><svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" width="16" height="12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.4 6.8a6.5 6.5 0 0 1 9.2 0l-1.5 1.5a4.4 4.4 0 0 0-6.2 0zM1 4.4a9.9 9.9 0 0 1 14 0l-1.5 1.5a7.8 7.8 0 0 0-11 0z"/></svg><svg viewBox="0 0 27 13" width="27" height="13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2"/><path d="M25 4.5v4a2 2 0 0 0 0-4z" opacity=".4"/></svg></span></div><header class="top"><div class="bar"><div><a class="back" href="01-land.html" aria-label="Back">‹</a><div class="wm">Caravan</div></div><button class="ib" aria-label="Menu" aria-expanded="false" aria-controls="trip-menu"></button></div><nav class="menu" id="trip-menu" aria-label="Menu" hidden><button aria-expanded="false" data-mi><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 7.2v4M8 4.8h.01"/></svg>How Caravan works</button><p class="mi" hidden>You start a trip. Each friend’s agent, or Caravan, takes a part. Nothing is paid without a yes.</p><button aria-expanded="false" data-mi><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.8"/><path d="M5.2 7V5.2a2.8 2.8 0 0 1 5.6 0V7"/></svg>Privacy</button><p class="mi" hidden>Budgets stay private. Friends only see whether a plan fits them.</p><button aria-expanded="false" data-mi><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.4M8 11.6h.01"/></svg>Help</button><p class="mi" hidden>Write to us from WhatsApp any time.</p><a class="share" href="01-land.html">Start a trip</a></nav></header>
+<main class="main">
+<p class="nm me">Aditi</p><div class="me-msg" data-ask>Goa in Feb with the gang, ~₹15k each</div>
+<div class="ai" style="margin-bottom:6px"><div class="lab"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.9L14.5 8l-4.9 1.6L8 14.5 6.4 9.6 1.5 8l4.9-1.6z"/></svg>I heard</div><ul><li>Goa, sometime in February</li><li>You and the gang</li><li>About ₹15k each, kept private</li></ul></div>
+<div class="divlab">I can check</div>
+<button class="sw" role="switch" aria-checked="true"><span class="t"><b>Dates that work</b><small>From your calendar</small></span><span class="tg" aria-hidden="true"></span></button>
+<button class="sw" role="switch" aria-checked="true"><span class="t"><b>Your budget</b><small>UPI and bank · only you see it</small></span><span class="tg" aria-hidden="true"></span></button>
+<button class="sw" role="switch" aria-checked="true"><span class="t"><b>Where you leave from</b><small>Your profile · Mumbai</small></span><span class="tg" aria-hidden="true"></span></button>
+<button class="sw" role="switch" aria-checked="false"><span class="t"><b>Must-haves</b><small>Past bookings · diets, rooms</small></span><span class="tg" aria-hidden="true"></span></button>
+<div class="foot"><p class="verified"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l1.8 1.3 2.2-.1.6 2.1 1.8 1.3-.8 2 .8 2-1.8 1.3-.6 2.1-2.2-.1L8 15l-1.8-1.3-2.2.1-.6-2.1-1.8-1.3.8-2-.8-2 1.8-1.3.6-2.1 2.2.1z" fill="currentColor" stroke="none"/><path d="M5.5 8.2l1.7 1.6 3.3-3.4" stroke="#fff"/></svg>Nothing is read until you continue.</p><button class="cta" data-go="03-loading.html">Allow and continue</button></div></main>
+<script src="../../caravan-character/caravan.js"></script><script src="../app.js"></script><script src="../play.js"></script></body></html>

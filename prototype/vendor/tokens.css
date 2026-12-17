@@ -1,0 +1,47 @@
+/* Visual language for the group trip room. Sixth cut, 16 Dec 2026.
+   Rules: people are round. The host (Sarvam's agent) is the only character, and it is one of Sarvam's Indus agents:
+   a stepped pixel blob on a 10 x 10 grid, six tones of one colour, two pill eye gaps, a badge in a bite at the bottom right.
+   The host is graphite with a group badge. Blue, green and orange stay with the Indus agent types. Needs Sarvam brand approval.
+   Friends' own assistants have no character, just a label such as "Rohan · Claude".
+   Owner colours belong to people: their face, and their slice of the host once they say yes. Never set text in them. */
+:root{
+  /* type: one Indian multi-script family, so names can be set in any script later */
+  --font:"Anek Latin",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --text-title:650 26px/30px var(--font);
+  --text-item:600 17px/22px var(--font);
+  --text-body:400 15px/20px var(--font);
+  --text-meta:500 13px/18px var(--font);
+  --text-money:650 17px/22px var(--font); /* with font-variant-numeric: tabular-nums */
+
+  /* surfaces */
+  --bg:#F7F7F7; --card:#FFFFFF; --ink:#181B2C; --ink-2:#4A4C5C; --ink-3:#5E6072; --line:#E4E5EB; --focus:#4A5FD0;
+
+  /* the host: a graphite mosaic, six tones, deepest first. The badge uses tone 1 */
+  --host-1:#1E2133; --host-2:#33374D; --host-3:#4B5068; --host-4:#6A6F88; --host-5:#9094AB; --host-6:#BABDCC;
+  --host-needs:#C2510F; --host-done:#3B7320; --host-stuck:#6E7185; --host-dim:#C9CBD5; --host-tile:#F5F5F5;
+  --host-grid:10; --host-cell:4; /* in a 48-unit drawing. Below 28 px: no hatching, wider eyes, a dot for the badge */
+  /* the Indus agent family, for reference only. Not for the host */
+  --indus-blue:#2445B2; --indus-green:#3E5724; --indus-orange:#D55E1A;
+
+  /* people: whose it is. On faces only */
+  --ananya:#C43E80; --rohan:#14807F; --meera:#B07A00; --isha:#8A4FB0; --kabir:#5C7F1F; --dev:#A0523D;
+
+  /* status text and marks, 4.5:1 or better on --bg and --card. Always with a mark and a word. */
+  --st-working:#4A5FD0; --st-needs:#B8480B; --st-stuck:#5B5F73; --st-done:#3B7320;
+
+  /* shape: soft all round. People are circles */
+  --r-say:20px 20px 20px 6px; --r-card:18px; --r-sheet:28px 28px 0 0; --r-pill:999px;
+  --size-host-16:16px; --size-host-24:24px; --size-host-40:40px; --size-host-72:72px; --size-host-96:96px; --size-host-stage:120px;
+  --label-sep:" · "; /* "Rohan · Claude" */
+
+  /* motion: same steps as the delight demos, plus the one scan */
+  --t-tap:120ms; --t-swap:200ms; --t-move:280ms; --t-settle:420ms; --t-scan:2.6s;
+  --e-out:cubic-bezier(.2,.8,.2,1); --e-inout:cubic-bezier(.65,0,.35,1);
+}
+[data-theme=dark]{
+  --bg:#14151F; --card:#1E2030; --ink:#ECEBF3; --ink-2:#B4B7C6; --ink-3:#A3A6B8; --line:#34374A; --focus:#9DB2FF;
+  --ananya:#F07FB2; --rohan:#3FB8B2; --meera:#E2AE33; --isha:#BE8BE0; --kabir:#9CC456; --dev:#D98A70;
+  --st-working:#9DB2FF; --st-needs:#FFA45C; --st-stuck:#B4B7C6; --st-done:#A9D987;
+  --host-1:#F2F1F7; --host-2:#D6D5E2; --host-3:#B7B7CA; --host-4:#9596AF; --host-5:#76788F; --host-6:#5A5C72;
+  --host-needs:#FF9A52; --host-done:#A9D987; --host-stuck:#9496A8; --host-dim:#3A3C4D; --host-tile:#1C1D29;
+}

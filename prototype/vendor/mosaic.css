@@ -1,0 +1,30 @@
+/* Motion for the mosaic host (.asst.live). The pixels carry the state. Only working loops. Done and stuck hold still. */
+.asst{display:block;flex:none;overflow:visible}
+.asst .px,.asst .badge,.asst .eye{transform-box:fill-box;transform-origin:50% 50%}
+.live.working .px{animation:m-scan var(--t-scan) var(--e-inout) var(--d) infinite}
+.live.working .px.band{opacity:1}
+.live.choosing .px{animation:m-gather 900ms var(--e-out) var(--d) both}
+.live.choosing .eye{animation:m-look 700ms var(--e-out) both}
+.live.needs .px.warm{animation:m-warm 700ms var(--e-out) var(--d) both}
+.live.done .px{animation:m-settle var(--t-settle) var(--e-out) var(--d) both}
+.live.done .badge,.live.stuck .badge{animation:m-pop var(--t-move) var(--e-out) 200ms both}
+.live.stuck .px.dimmed{animation:m-dim var(--t-move) var(--e-out) var(--d) both}
+.live.quiet .px{animation:m-fade var(--t-settle) var(--e-out) both}
+.live .px.new{animation:m-fill var(--t-settle) var(--e-out) var(--d) both}
+.live.all.hop .mosaic{animation:m-hop 700ms var(--e-out) both;transform-box:view-box;transform-origin:50% 50%}
+.mark.working .arc{transform-origin:12px 12px;animation:m-spin 1.5s linear infinite}
+/* still frames, for reduced motion: the scan is held as one lighter diagonal band */
+.asst.working .px.band{opacity:.5}
+@keyframes m-scan{0%,100%{opacity:1}12%{opacity:.4}24%{opacity:1}}
+@keyframes m-gather{from{transform:translate(-3px,0) scale(.6);opacity:.2}}
+@keyframes m-look{from{transform:translateX(-2.2px)}}
+@keyframes m-warm{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.12)}100%{transform:none}}
+@keyframes m-settle{from{transform:translateY(-2px);opacity:.5}}
+@keyframes m-pop{from{transform:scale(.3);opacity:0}}
+@keyframes m-dim{from{opacity:1;filter:none}}
+@keyframes m-fade{from{opacity:1}}
+@keyframes m-fill{from{opacity:0;transform:scale(.3)}}
+@keyframes m-hop{40%{transform:scale(1.06)}}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+.less .asst,.less .asst *,.less .mark *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.asst,.asst *,.mark *{animation:none!important}}

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caravan · Design showcase (draft)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Anek+Latin:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../caravan-character/caravan.css">
+<style>
+:root{--bg:#FFFFFF;--ink:#0F0F0F;--ink2:#55554F;--ink3:#8A8A82;--line:#E6E6E1;--g1:#F1F1EE;--g2:#DCDCD5;--g3:#C4C4BC;--panel:#F3F3F0;--sans:Inter,Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif;--ui:"Anek Latin",Inter,sans-serif;--acc:#F9730C;--accbg:#FFE4D0;--acctx:#A8480A;--ok:#16A34A;--err:#D0281D}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+#fit{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+.slide{width:1920px;height:1080px;background:var(--bg);position:relative;overflow:hidden;padding:0 120px}
+.slide.full{padding:0}
+.nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#1b1b1b;color:#ccc;border-radius:10px;padding:6px 10px;font:500 13px var(--sans);z-index:5}
+.nav button{background:none;border:0;color:#ddd;font-size:18px;cursor:pointer;padding:2px 10px}.nav button:disabled{opacity:.3}
+.notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:#111;color:#ddd;font:15px/1.5 var(--sans);padding:16px 24px 60px;display:none;z-index:4}
+.shownotes .notes{display:block}
+.draft{position:absolute;top:44px;right:120px;font-size:15px;color:var(--ink3);border:1px solid var(--g2);border-radius:99px;padding:3px 12px;z-index:3}
+/* type: light sans line, grey italic serif line (Slash-style title, grey for the second voice) */
+.cap{font-size:26px;font-weight:500;color:var(--ink3);margin:0 0 18px}
+.h{font-size:84px;font-weight:400;letter-spacing:-.05em;line-height:1.02;margin:0}
+.h em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--ink3);font-size:1.08em;line-height:1}
+.sup{font-size:30px;line-height:1.4;color:var(--ink2);margin:30px 0 0;max-width:820px}
+.n{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--ink3)}
+.mut{color:var(--ink3)}
+.f{opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s}.f.on{opacity:1;transform:none}
+.all .f{opacity:1;transform:none;transition:none}
+.split{display:grid;grid-template-columns:1fr 520px;align-items:center;height:100%;gap:60px}
+.art{display:grid;place-items:center}
+.center{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.card{border-top:1px solid var(--g2);padding:18px 0 0;display:flex;flex-direction:column}
+.card b{font-size:32px;font-weight:500;letter-spacing:-.03em;margin:12px 0 8px}
+.card span{font-size:21px;line-height:1.4;color:var(--ink2)}
+.card .em2{font-size:46px;line-height:1}
+.card.big b{font-size:112px;font-weight:300;letter-spacing:-.05em;margin:0 0 6px;line-height:1}
+.card.big span{font-size:24px}
+.bl{list-style:none;margin:10px 0 0;padding:0}.bl li{position:relative;padding-left:22px;margin-top:10px;font-size:22px;line-height:1.4;color:var(--ink2)}
+.bl li:before{content:'';position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+/* approach */
+.pr{display:grid;margin-top:110px;position:relative;width:1500px}
+.pr .ln{position:absolute;top:30px;border-top:1px solid var(--g3)}
+.pn{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px}
+.dot{width:60px;height:60px;border-radius:50%;background:var(--bg);border:1px solid var(--ink);display:grid;place-items:center;font:italic 30px var(--serif);position:relative}
+.dot.dk{background:var(--acc);border-color:var(--acc);color:#fff}
+.pn b{display:block;font:400 44px var(--sans);letter-spacing:-.04em;margin-top:26px}
+.pn small{display:block;font-size:21px;color:var(--ink3);margin-top:8px;line-height:1.35}
+/* questions */
+.qt{margin-top:60px;border-top:1px solid var(--g2)}
+.qr{display:grid;grid-template-columns:90px 560px 1fr;gap:30px;padding:22px 0;border-bottom:1px solid var(--g2);font-size:25px;line-height:1.35;align-items:baseline}
+.qr b{font-weight:500}.qr>span:last-child{color:var(--ink2)}
+.qr.hd{font-size:18px;color:var(--ink3);padding:14px 0}.qr .n{font-size:32px}
+/* connections */
+.cn{display:flex;gap:14px;padding:6px 12px;border-radius:10px;transition:background .3s}
+.f.cur .cn{background:var(--accbg);color:var(--acctx)}
+.e .bl2{transition:opacity .35s}
+.bm{opacity:0;transition:opacity .35s}.bm.lit{opacity:1}
+svg:has(.e.lit) .e:not(.lit) .bl2{opacity:.2}
+.e.lit .bl2{stroke-width:4;stroke:var(--acc)}.e.lit .bdg{fill:var(--acc)}
+.e .halo{stroke:var(--accbg);stroke-width:16;stroke-linecap:round;opacity:0;filter:blur(5px);transition:opacity .35s}
+.e .gl{stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:40 480;opacity:0}
+.e.lit .halo{opacity:.9}.e.lit .gl{opacity:1;animation:shim 1.3s linear infinite}
+@keyframes shim{from{stroke-dashoffset:520}to{stroke-dashoffset:0}}
+/* trip */
+.chat{width:480px;background:#fff;border-radius:20px;padding:24px;box-shadow:0 30px 80px rgba(15,15,15,.10),0 0 0 1px var(--g1);font-family:var(--ui)}
+.ch-hd{font-weight:600;font-size:23px;padding-bottom:14px;border-bottom:1px solid var(--g1);margin-bottom:8px}
+.chat .m{display:flex;gap:12px;align-items:center;margin:12px 0}
+.chat .m p{margin:0;background:var(--panel);border-radius:4px 16px 16px 16px;padding:10px 14px;font-size:21px}
+.chat .who{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:var(--ink3);flex:none;width:56px}
+.seen{font-size:15px;color:var(--ink3);text-align:right;margin-top:12px}
+.pills{display:flex;flex-direction:column;gap:12px;margin-top:40px}
+.pill{display:inline-flex;gap:14px;align-items:center;background:var(--panel);border-radius:99px;padding:10px 24px 10px 16px;font-size:24px;width:fit-content}
+.pill i{font-style:normal;font-size:28px}
+/* HMW */
+.hmw .k{font-size:22px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:0 0 40px}
+.hmw .main{font-size:64px;line-height:1.16;font-weight:400;letter-spacing:-.04em;max-width:1560px;margin:0;color:var(--ink)}
+.hmw .main span{color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:3px;text-underline-offset:12px;text-decoration-skip-ink:none}
+.hmw .main .g{color:var(--ink3);font-style:normal}
+.hmw .sub{font-family:var(--serif);font-style:italic;font-size:44px;color:var(--ink3);margin:60px 0 0}
+/* faces */
+.face{display:block}
+.ppl{display:grid;grid-template-columns:repeat(5,1fr);margin-top:70px;gap:24px;text-align:center}
+.ppl b{display:block;font:400 40px var(--sans);letter-spacing:-.04em;margin-top:18px}
+.ppl small{display:block;font-size:20px;color:var(--ink3);margin-top:4px}
+.ppl q{display:block;font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.2;color:var(--ink2);margin-top:14px;quotes:'“' '”'}
+.ppl .fc{display:flex;justify-content:center}
+.feel{display:inline-flex;gap:10px;align-items:center;background:var(--panel);border-radius:99px;padding:8px 18px 8px 12px;font-size:21px;margin:8px 8px 0 0}
+.feel i{font-style:normal;font-size:24px}
+/* empathy map */
+.emap{display:grid;grid-template-columns:1fr 380px 1fr;grid-template-rows:1fr 1fr;gap:0 40px;margin-top:40px;height:760px;position:relative}
+.emap .q{display:flex;flex-direction:column;justify-content:center;padding:26px 0}
+.emap .q.l{text-align:right;align-items:flex-end}
+.emap .q h4{margin:0 0 14px;font:400 36px var(--sans);letter-spacing:-.03em;display:flex;gap:12px;align-items:center}
+.emap .q .bb{background:var(--panel);border-radius:18px;padding:10px 18px;font-size:22px;line-height:1.35;color:var(--ink2);margin-top:8px;max-width:560px}
+.emap .q.l .bb{border-radius:18px 18px 4px 18px}.emap .q.r .bb{border-radius:18px 18px 18px 4px}
+.emap .q .bb.qt2{font-family:var(--serif);font-style:italic;font-size:27px;color:var(--ink)}
+.emap .mid{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:1}
+.emap .mid b{font:400 40px var(--sans);letter-spacing:-.04em;margin-top:10px}.emap .mid small{font-size:20px;color:var(--ink3)}
+.emap .x{position:absolute;inset:0;pointer-events:none}
+/* pains and gains */
+.pgr{margin-top:40px;max-width:1680px}
+.pgr .r{display:grid;grid-template-columns:70px 440px 1fr 60px 1fr;gap:0 18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--g1)}
+.pgr .r.hd{font-size:19px;color:var(--ink3);padding:10px 0;border-bottom:1px solid var(--g2)}
+.pgr b{font:400 32px var(--sans);letter-spacing:-.03em}
+.pn2{font-family:var(--serif);font-style:italic;font-size:27px;color:var(--ink3)}
+.gn2{font-size:24px;font-weight:500;color:var(--ink)}.ar2{font-size:28px;color:var(--ink3)}
+/* journey (ported from the journey map draft) */
+.jm{display:grid;grid-template-columns:170px repeat(6,1fr);gap:0 12px;margin-top:34px}
+.jm .st{font:400 28px var(--sans);letter-spacing:-.03em;border-bottom:1px solid var(--ink);padding-bottom:10px}
+.jm .st .n{font-size:22px;margin-right:6px}
+.jm .rl{font-size:16px;font-weight:600;color:var(--ink3);padding-top:16px;letter-spacing:.04em;text-transform:uppercase}
+.jm .cl{font-size:18.5px;line-height:1.36;border:1px solid var(--g2);border-radius:12px;padding:12px 14px;margin-top:12px;transition:background .3s,color .3s,border-color .3s}
+.jm .cl.dk{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:500}
+.jm .pf{display:flex;gap:8px;align-items:center;font-size:17px;margin:12px 0 0}.jm .pf i{width:10px;height:10px;border-radius:50%}
+.jm .gr{grid-column:2 / span 6;margin-top:34px}
+.jm .keyrow{grid-column:2 / span 6;display:flex;gap:10px;align-items:center;margin-top:16px;font-size:17px;color:var(--ink2)}
+.jm .keyrow button{font:inherit;background:none;border:1px solid transparent;border-radius:8px;padding:4px 12px;cursor:pointer;display:flex;gap:8px;align-items:center;color:var(--ink)}
+.jm .keyrow button.on{border-color:var(--ink);font-weight:600}
+.jm .q{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border:1.5px solid currentColor;border-radius:10px;margin-right:4px}
+.jl{cursor:pointer;transition:opacity .3s}
+.jem{filter:grayscale(1);opacity:.45;transition:filter .3s,opacity .3s}
+[data-j="t"] .jem.t,[data-j="r"] .jem.r{filter:none;opacity:1}
+[data-j="t"] .jl[data-k="r"],[data-j="r"] .jl[data-k="t"]{opacity:.25}
+/* swimlane (as before) */
+.sw{display:grid;grid-template-columns:230px repeat(4,1fr);gap:0 16px;margin-top:40px}
+.swc{display:flex;flex-direction:column;gap:12px}
+.swh{height:46px;font:400 30px var(--sans);letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
+.swl{height:112px;border-top:1px solid var(--g2);padding-top:14px}
+.swl b{display:block;font-size:24px;font-weight:500}.swl small{display:block;font-size:18px;color:var(--ink3);margin-top:4px}
+.swl.dk b{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--acc)}
+.swx{height:112px;background:#fff;border-radius:16px;padding:16px 18px;font-size:21px;line-height:1.3;box-shadow:0 0 0 1px var(--g2)}
+.swx.dk{background:var(--g1);color:#E0620A;box-shadow:none;font-weight:500}
+.swx.em{background:none;box-shadow:none}
+/* loader */
+.ldr{position:absolute;inset:0;width:1920px;height:1080px;border:0;pointer-events:none;background:#6A2402}
+.intro{position:absolute;left:0;right:0;top:170px;text-align:center;color:#fff;font:400 34px var(--sans);letter-spacing:.32em;text-transform:uppercase;opacity:.85;z-index:2;margin:0;animation:introUp 3.6s cubic-bezier(.45,0,.2,1) both}
+.ibg{position:absolute;inset:0;background:#6A2402}
+.ldr{opacity:0;animation:ldIn 1s 2.5s ease forwards}
+@keyframes introUp{0%{top:520px;opacity:0}18%{top:520px;opacity:.95}45%{top:520px;opacity:.95}100%{top:170px;opacity:.85}}
+@keyframes ldIn{to{opacity:1}}
+.all .intro,.all .ldr{animation:none;opacity:1}
+/* prototype steps */
+.ui{display:grid;grid-template-columns:560px 200px 1fr;gap:24px;height:100%;align-items:center}
+.ui .h{font-size:56px}
+.ui .sup{font-size:27px}
+.chip{margin-top:36px;display:inline-block;background:var(--accbg);color:var(--acctx);border-radius:99px;padding:10px 20px;font-size:20px;font-weight:600}
+.mood{display:flex;flex-direction:column;align-items:center;gap:14px;height:760px}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;height:100%}
+.march{animation:march 1.6s linear infinite}@keyframes march{to{stroke-dashoffset:-30}}@media (prefers-reduced-motion:reduce){.march{animation:none}}
+.duo{display:flex;align-items:center;justify-content:center;gap:36px}
+.duo .tile{padding:0;display:flex;flex-direction:column;align-items:center;gap:14px;flex:none}
+.pfoot{margin:0;font:500 17px var(--sans);color:var(--ink3);text-align:center}
+.duo .scr iframe.waf{pointer-events:auto}
+.duo .tag{font-size:17px;font-weight:500;color:var(--ink3)}
+.duo .scr{width:360px;height:778px;border-radius:calc(8px * var(--inv,1));overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 18px 44px rgba(15,15,15,.08)}
+.duo .scr{position:relative}
+.duo .scr iframe.waf{position:absolute;left:0;top:0;width:1344px;height:1057px;transform-origin:0 0;transform:none}
+.playb{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border:1.5px solid var(--g3);border-radius:calc(8px * var(--inv,1));padding:10px 22px 10px 18px;font:600 17px var(--sans);cursor:pointer;transition:background .2s,border-color .2s}
+.playb:hover{background:var(--panel);border-color:var(--ink3)}.playb svg{width:14px;height:14px;fill:currentColor}
+.duo .scr iframe{width:390px;height:844px;border:0;transform:scale(.9231);transform-origin:0 0;pointer-events:none}
+.mood .lab{font-size:16px;color:var(--ink3);letter-spacing:.06em;text-transform:uppercase}
+.mood .tk{flex:1;width:16px;border-radius:9px;background:var(--g1);position:relative;overflow:hidden}
+.mood .tk i{position:absolute;left:0;right:0;bottom:0;border-radius:9px;transition:height 1.4s cubic-bezier(.3,.7,.2,1),background 1.4s}
+.mood .fx{position:relative;width:150px;height:148px}
+.mood .fx>div{position:absolute;inset:0;transition:opacity .5s}
+.mood .nmx{font-size:20px;font-weight:500;margin-top:-6px}
+.mood .say{font:400 19px/1.35 var(--sans);text-align:center;width:200px;color:var(--ink2)}
+.foot{position:absolute;right:120px;bottom:52px;margin:0;font:500 20px var(--sans);color:var(--ink3)}
+/* six things */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 60px;margin-top:50px;max-width:1000px}
+.grid2 .c{border-top:1px solid var(--g2);padding:16px 0 18px;display:flex;gap:18px;align-items:center}
+.grid2 .c b{display:block;font-size:25px;font-weight:500;letter-spacing:-.02em}
+.grid2 .c i{font-style:normal;font-size:30px}
+.nm{font-family:var(--serif);font-style:italic;font-size:34px;line-height:1.25;color:var(--ink2);max-width:860px;margin-top:44px;padding-top:18px;border-top:1px solid var(--g2)}
+/* appendix */
+.mk{margin-top:30px;max-width:1500px}
+.mk .mr{display:grid;grid-template-columns:60px 340px 1fr 420px;gap:0 22px;align-items:center;border-bottom:1px solid var(--g1)}
+.mk .mr.hd{font-size:17px;color:var(--ink3);padding-bottom:8px;border-bottom:1px solid var(--g2)}
+.mk img{width:46px;height:46px;margin:9px 0;filter:grayscale(1)}
+.mk b{font-size:22px;font-weight:500}.mk span{font-size:19px;line-height:1.35}
+.mk .sc{display:flex;gap:14px;align-items:center}.mk .sc em{font-style:normal;font-weight:600;font-size:22px;width:28px}
+.bar{flex:1;height:12px;background:var(--g1);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px}
+</style></head><body>
+<div id="fit"><div class="slide" id="slide"></div></div>
+<div class="notes" id="notes"></div>
+<div class="nav"><button id="prev" aria-label="Previous">‹</button><span id="cnt"></span><button id="next" aria-label="Next">›</button><button id="nb" title="Speaker notes (N)" style="font-size:13px">Notes</button></div>
+<script src="../caravan-character/caravan.js"></script>
+<script>
+{
+/* halftone cubes */
+function cubes(size){const c30=Math.cos(Math.PI/6),s30=.5;let d='';const P=(u,v,w)=>[(u-v)*c30*10,(u+v)*s30*10-w*10];
+ const face=(o,f,shade)=>{const n=13;for(let a=0;a<n;a++)for(let b=0;b<n;b++){const p=(a+.5)/n,q=(b+.5)/n;const [u,v,w]=f(p,q);const [x,y]=P(o[0]+u,o[1]+v,o[2]+w);d+=`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(.14+.26*shade).toFixed(2)}" fill="#1a1a1a"/>`}};
+ const cube=o=>{face(o,(p,q)=>[p,q,1],.15);face(o,(p,q)=>[p,1,q],.55);face(o,(p,q)=>[1,p,q],.95)};
+ [[0,1,0],[1,0,0],[0,0,1]].forEach(cube);
+ let sh='';for(let y=0;y<4;y++)for(let x=0;x<40;x++){const dx=(x-20)/20,dy=(y-1.5)/2;const q=dx*dx+dy*dy;if(q>1)continue;sh+=`<circle cx="${(x-20)*.8}" cy="${24+y*.8}" r="${(.3*(1-q)+.05).toFixed(2)}"/>`}
+ return `<svg width="${size}" height="${size*1.1}" viewBox="-20 -24 40 52" aria-hidden="true">${d}<g fill="#9a9a94">${sh}</g></svg>`}
+
+/* line-drawn faces with moods */
+const FACES={
+ A:{hair:`<path d="M42 120 C32 52 80 30 112 34 C152 38 172 70 164 182 L150 182 C154 118 146 88 128 74 C108 92 76 94 56 86 C51 108 51 144 56 182 L42 182 Z" fill="#111"/>`,extra:``,name:'Aditi'},
+ R:{hair:`<path d="M50 96 C46 56 76 38 104 38 C136 38 158 56 154 96 C146 74 132 66 118 66 C102 74 78 76 58 72 C54 80 52 88 50 96 Z" fill="#111"/>`,extra:`<circle cx="84" cy="108" r="15" fill="none" stroke="#111" stroke-width="4"/><circle cx="122" cy="108" r="15" fill="none" stroke="#111" stroke-width="4"/><path d="M99 108 h8" stroke="#111" stroke-width="4"/><path d="M60 150 C74 172 130 172 144 150" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/>`,name:'Rohan'},
+ M:{hair:`<circle cx="104" cy="26" r="18" fill="#111"/><path d="M48 116 C40 60 76 40 104 40 C134 40 166 60 158 116 C150 84 128 70 104 70 C82 70 58 82 48 116 Z" fill="#111"/>`,extra:`<path d="M150 126 l6 10" stroke="#111" stroke-width="3"/>`,name:'Meera'},
+ K:{hair:[[60,70],[78,54],[98,46],[118,48],[138,56],[152,74],[52,90],[156,92]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="#111" stroke-width="4"/>`).join(''),extra:'',name:'Kabir'},
+ D:{hair:`<path d="M50 92 L56 50 L70 64 L80 40 L94 58 L106 36 L118 58 L132 42 L140 64 L154 54 L154 92 C142 76 120 70 102 70 C82 70 62 76 50 92 Z" fill="#111"/>`,extra:`<path d="M58 138 C64 176 140 176 146 138 C134 158 120 164 102 164 C84 164 70 158 58 138 Z" fill="#111"/>`,name:'Dev'}};
+function face(k,s=180,mood='smile'){const f=FACES[k];
+ const mouth={smile:'<path d="M86 142 C94 152 112 152 120 142" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>',
+  happy:'<path d="M84 140 C88 160 116 160 120 140 Z" fill="#111" stroke="#111" stroke-width="3" stroke-linejoin="round"/>',
+  worry:'<path d="M88 150 C96 142 110 142 118 150" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>',
+  sad:'<path d="M86 154 C94 140 112 140 120 154" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>',
+  flat:'<path d="M90 146 L116 146" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>'}[mood];
+ const eyes=mood==='happy'?'<path d="M77 112 Q84 103 91 112 M113 112 Q120 103 127 112" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>':'<circle cx="84" cy="110" r="5" fill="#111"/><circle cx="120" cy="110" r="5" fill="#111"/>';
+ const brows=(mood==='worry'||mood==='sad')?'<path d="M74 92 L90 87 M116 87 L132 92" stroke="#111" stroke-width="4" stroke-linecap="round"/>':'';
+ const sweat=mood==='sad'?'<path d="M150 92 C146 100 146 106 150 108 C154 106 154 100 150 92 Z" fill="#fff" stroke="#111" stroke-width="2.5"/>':'';
+ return `<svg class="face" viewBox="0 0 204 200" width="${s}" height="${s*200/204}" aria-label="${f.name}">
+ <path d="M50 112 C38 112 38 136 54 136 M154 112 C166 112 166 136 150 136" fill="#fff" stroke="#111" stroke-width="4"/>
+ <ellipse cx="102" cy="112" rx="52" ry="62" fill="#fff" stroke="#111" stroke-width="4"/>${f.hair}${eyes}${brows}
+ <path d="M102 114 C98 124 98 128 106 128" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>${mouth}${f.extra}${sweat}</svg>`}
+
+/* saffron halftone sphere, turning: dots sit on latitude rings and spin with the ball */
+function spinOrb(cv,T){const x=cv.getContext('2d'),R=cv.width*.447,CX=cv.width/2,CY=cv.width*.474,tilt=.38,ct=Math.cos(tilt),st=Math.sin(tilt),L=[-.5,-.55,.67],bd=R*.03;
+ const P=[];const rings=30;for(let i=1;i<rings;i++){const ph=-Math.PI/2+Math.PI*i/rings,n=Math.max(1,Math.round(60*Math.cos(ph)));for(let k=0;k<n;k++)P.push([ph,2*Math.PI*(k+(i%2)*.5)/n])}
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const frame=t=>{const a=(T!=null?T:t)*.00045;x.clearRect(0,0,cv.width,cv.height);x.fillStyle='#F9730C';x.beginPath();
+  P.forEach(([ph,lo])=>{const cp=Math.cos(ph),X0=cp*Math.sin(lo+a),Y0=Math.sin(ph),Z0=cp*Math.cos(lo+a);const Y=Y0*ct-Z0*st,Z=Y0*st+Z0*ct;if(Z<=0)return;
+   const l=Math.max(0,X0*L[0]+Y*L[1]+Z*L[2]),r=bd*(.42+.85*l)*(.35+.65*Z);if(r<.4)return;const px=CX+X0*R,py=CY+Y*R;x.moveTo(px+r,py);x.arc(px,py,r,0,7)});
+  x.fill();if(!still&&T==null)spinR=requestAnimationFrame(frame)};
+ if(T!=null)frame(0);else spinR=requestAnimationFrame(frame)}
+/* revolving halftone cubes */
+function spinCubes(cv){const x=cv.getContext('2d'),W=cv.width,H=cv.height,U=290,CX=W/2,CY=H*.48,e=.62,ce=Math.cos(e),se=Math.sin(e);
+ const C=[[0,0,0],[1,0,0],[0,1,0],[0,0,1]],has=(a,b,c)=>C.some(k=>k[0]===a&&k[1]===b&&k[2]===c);
+ const FS=[[[0,0,1],(p,q)=>[p,q,1]],[[0,0,-1],(p,q)=>[p,q,0]],[[0,1,0],(p,q)=>[p,1,q]],[[0,-1,0],(p,q)=>[p,0,q]],[[1,0,0],(p,q)=>[1,p,q]],[[-1,0,0],(p,q)=>[0,p,q]]];
+ const faces=[];C.forEach(o=>FS.forEach(([n,f])=>{if(has(o[0]+n[0],o[1]+n[1],o[2]+n[2]))return;faces.push({n,f,o})}));
+ const L=[-.6,-.35,.75],ln=Math.hypot(...L),Ln=L.map(v=>v/ln),G=11,cx=.75,cy=.75,cz=1;
+ const frame=t=>{const th=t*.00035,c=Math.cos(th),s=Math.sin(th);
+  const pr=([X,Y,Z])=>{X-=cx;Y-=cy;Z-=cz;const X1=X*c-Y*s,Y1=X*s+Y*c;return [CX+X1*U,CY-(Y1*se+Z*ce)*U,-Y1*ce+Z*se]};
+  const rn=([X,Y,Z])=>{const X1=X*c-Y*s,Y1=X*s+Y*c;return [X1,Y1,Z]};
+  x.clearRect(0,0,W,H);
+  for(let yy=0;yy<5;yy++)for(let xx=0;xx<44;xx++){const dx=(xx-22)/22,dy=(yy-2.5)/2.5,q=dx*dx+dy*dy;if(q>1)continue;x.fillStyle='#9a9a94';x.beginPath();x.arc(CX+(xx-22)*14,H*.9+yy*12,4.2*(1-q)+1,0,7);x.fill()}
+  const vis=[];faces.forEach(F=>{const [nx,ny,nz]=rn(F.n);const vd=-ny*ce+nz*se;if(vd<=.02)return;const sh=Math.max(0,nx*Ln[0]+ny*Ln[1]+nz*Ln[2]);
+   const P=(p,q)=>{const [u,v,w]=F.f(p,q);return pr([F.o[0]+u,F.o[1]+v,F.o[2]+w])};const cen=P(.5,.5);vis.push({F,P,sh,d:cen[2]})});
+  vis.sort((a,b)=>a.d-b.d).forEach(({P,sh})=>{const cs=[P(0,0),P(1,0),P(1,1),P(0,1)];x.fillStyle='#fff';x.beginPath();cs.forEach(([a,b],k)=>k?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fill();
+   x.fillStyle='#1a1a1a';const r=1+7.5*Math.pow(1-sh,1.4);for(let a=0;a<G;a++)for(let b=0;b<G;b++){const [px,py]=P((a+.5)/G,(b+.5)/G);x.beginPath();x.arc(px,py,r,0,7);x.fill()}});
+  spinR=requestAnimationFrame(frame)};
+ spinR=requestAnimationFrame(frame)}
+const F=(h,cls='',a='')=>`<div class="f ${cls}" ${a}>${h}</div>`;
+function steps(items){const n=items.length,w=1500/n;return `<div class="pr" style="grid-template-columns:repeat(${n},1fr)"><div class="ln" style="left:${w/2}px;right:${w/2}px"></div>${items.map(([t,s],i)=>F(`<div class="pn"><span class="dot${i===n-1?' dk':''}">${i+1}</span><b>${t}</b>${s?`<small>${s}</small>`:''}</div>`)).join('')}</div>`}
+
+/* market map: who owns the assistant vs who it works for */
+function mmap(){const W=1180,H=720,px=x=>90+x*(W-180),py=y=>60+(1-y)*(H-150);
+ let g=`<line x1="${px(.5)}" y1="${py(1)-6}" x2="${px(.5)}" y2="${py(0)+6}" stroke="#C4C4BC"/><line x1="70" y1="${py(.5)}" x2="${W-70}" y2="${py(.5)}" stroke="#C4C4BC"/>`;
+ const T=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="Inter" font-size="20" font-weight="500" fill="#55554F">${t}</text>`;
+ g+=T(70,py(.5)+36,'← Company’s assistant','start')+T(W-70,py(.5)+36,'Each person’s own →','end')+T(px(.5),py(1)-20,'↑ Works for a group')+T(px(.5),py(0)+36,'Works for one person ↓');
+ [['meta','Meta AI',.14,.9],['x','Grok',.3,.8],['salesforce','Agentforce, Teams',.14,.62],['openai','ChatGPT',.36,.62],['microsoft','Magentic-UI',.26,.2],['poe','Poe',.42,.12],['fulcradynamics','Fulcra',.84,.26],['instinct','Instinct',.66,.62]].forEach(([l,n,x,y])=>{g+=`<image href="assets/logos/${l}.png" x="${px(x)-24}" y="${py(y)-24}" width="48" height="48" style="filter:grayscale(1)"/><text x="${px(x)}" y="${py(y)+46}" text-anchor="middle" font-family="Inter" font-size="18" fill="#55554F">${n}</text>`});
+ g+=`<g class="f"><circle cx="${px(.86)}" cy="${py(.86)}" r="92" fill="#FFE4D0"/><circle cx="${px(.86)}" cy="${py(.86)}" r="92" fill="none" stroke="#F9730C" stroke-width="2.5" stroke-dasharray="8 7" class="march"/><text x="${px(.86)}" y="${py(.86)+9}" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="28" fill="#A8480A">Opportunity</text></g>`;
+ return `<svg viewBox="0 0 ${W} ${H}" width="1080" height="${1080*H/W}">${g}</svg>`}
+
+/* connections: each edge glimmers when its kind is named */
+function connections(){const N={a:[130,130],b:[130,470],g1:[520,130],g2:[520,470],host:[790,300],plan:[1080,190],svc:[1080,470]};
+ const E=[['a','b',1],['b','g2',2],['a','g2',3],['g1','g2',4],['host','g1',5],['host','g2',5],['host','plan',6],['g2','svc',7]];
+ let lines='',badges='';const seen={};
+ E.forEach(([a,b,n])=>{const [x1,y1]=N[a],[x2,y2]=N[b];const L=`x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"`;
+  lines+=`<g class="e" data-k="${n}"><line class="halo" ${L}/><line class="bl2" ${L} stroke="#0F0F0F" stroke-width="2" ${n===7?'stroke-dasharray="7 6"':''}/><line class="gl" ${L}/></g>`;
+  if(!seen[n]){seen[n]=1;const t=n===3?.62:.5;const mx=x1+(x2-x1)*t,my=y1+(y2-y1)*t;badges+=`<g class="e" data-k="${n}"><circle class="bdg" cx="${mx}" cy="${my}" r="19" fill="#0F0F0F"/><text x="${mx}" y="${my+7}" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="22" fill="#fff">${n}</text></g>`}});
+ /* Person A's label sits above its circle and B's below, so no line runs through a label */
+ const person=(k,l,up)=>{const [x,y]=N[k];return `<circle cx="${x}" cy="${y}" r="46" fill="#fff" stroke="#0F0F0F" stroke-width="2.5"/><text x="${x}" y="${y+11}" text-anchor="middle" font-family="Inter" font-weight="500" font-size="32">${l}</text><text x="${x}" y="${up?y-62:y+82}" text-anchor="middle" font-family="Inter" font-weight="500" font-size="22">Person ${l}</text>`};
+ const box=(k,name,dark,dash)=>{const [x,y]=N[k];return `<rect x="${x-95}" y="${y-40}" width="190" height="80" rx="20" fill="${dark?'#0F0F0F':'#fff'}" stroke="#0F0F0F" stroke-width="2" ${dash?'stroke-dasharray="7 6"':''}/><text x="${x}" y="${y+8}" text-anchor="middle" font-family="Inter" font-weight="500" font-size="23" fill="${dark?'#fff':'#0F0F0F'}">${name}</text>`};
+ return `<svg viewBox="0 0 1240 600" width="1150" height="556">${lines}${person('a','A',true)}${person('b','B',false)}${box('g1','A’s assistant')}${box('g2','B’s assistant')}${box('host','Host',true)}${box('plan','The plan')}${box('svc','Services',false,true)}${badges}</svg>`}
+
+function briefMap(){const box=(x,y,w,t,s,f,st,tc,sc)=>`<rect x="${x}" y="${y}" width="${w}" height="84" rx="18" fill="${f}" stroke="${st}" stroke-width="2"/><text x="${x+w/2}" y="${y+37}" text-anchor="middle" font-family="Inter" font-weight="500" font-size="23" fill="${tc||'#0F0F0F'}">${t}</text><text x="${x+w/2}" y="${y+63}" text-anchor="middle" font-family="Inter" font-size="17" fill="${sc||'#6B6B64'}">${s}</text>`;
+ const hl=(k,x,y,w,h,r)=>`<rect class="e bm" data-k="${k}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#FFE4D0" stroke="#F9730C" stroke-width="3"/>`;
+ const ar=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8A8A82" stroke-width="2" marker-end="url(#ah)"/>`;
+ return `<svg viewBox="-14 -14 888 498" width="880" style="overflow:visible">${hl('b1',-10,-10,880,490,26).replace('fill="#FFE4D0"','fill="none"')}${hl('b2',0,180,250,104,24)}${hl('b2',610,180,250,104,24)}${hl('b3',295,160,270,104,24)}<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8A8A82"/></marker></defs>
+ ${box(10,10,230,'Person A','owns Assistant A','#fff','#D4D4CC')}${box(620,10,230,'Person B','owns Assistant B','#fff','#D4D4CC')}
+ ${box(10,190,230,'Assistant A','acts only for A','#F1F1EE','#F1F1EE')}${box(620,190,230,'Assistant B','acts only for B','#F1F1EE','#F1F1EE')}
+ ${box(305,170,250,'Common goal','e.g. the trip plan','#fff','#D4D4CC')}${box(295,370,270,'Host assistant','serves everyone','#0F0F0F','#0F0F0F','#fff','#BDBDB5')}
+ ${ar(125,94,125,186)}${ar(735,94,735,186)}${ar(240,232,301,216)}${ar(620,232,559,216)}${ar(430,370,430,258)}</svg>`}
+
+/* journey map, ported from the journey map draft: one chart, two lines; the rows below follow the line you pick */
+const JST=['Idea','Dates','Budget','Planning','Decide together','Final call'];
+const JT={happens:['Posts “Goa in Feb?”. Few reply.','Runs a poll. Two friends never answer.','Suggests ₹15k each. Rohan and Meera aren’t comfortable but stay quiet.','Each friend plans alone with their own AI.','Six ideas, no way to choose. Debate drags on for a week.','Books and pays for everyone, then has to ask for it back.'],
+ plat:[[['WhatsApp','#1DA851']],[['WhatsApp','#1DA851']],[['WhatsApp','#1DA851']],[['Own AI apps','#8A8A82']],[['WhatsApp','#1DA851'],['Sheets','#0F9D58']],[['UPI','#F37022'],['Splitwise','#1CC29F']]],
+ pain:['One person carries it all','Quiet friends’ dates get missed','Nobody says what they can afford','Plans don’t connect','The loudest voice wins','One person pays, then has to ask for it back'],
+ feel:[['🤩','Excited',.9],['😤','Annoyed',.45],['😬','Uneasy',.3],['🥵','Overloaded',.22],['😩','Frustrated',.1],['😮‍💨','Drained',.16]]};
+const JR={q:[['Q1','Q2'],['Q3'],['Q1','Q3'],['Q3'],['Q2','Q4'],['Q4']],
+ happens:['Aditi’s assistant turns the chat into a goal card and invites everyone.','Assistants read calendars, agree dates and nudge the quiet friends.','Each assistant checks its owner’s comfort privately. The host proposes a range, ₹10–13k.','The host splits planning: travel, stay, food. Each assistant plans one part.','The host puts options side by side. Friends vote; assistants adjust until all agree.','Each owner approves their own share. Assistants book and pay.'],
+ goal:['Everyone in within a day','Dates set, nobody left out','A range everyone is comfortable with','One plan, built in parallel','Decided together in a day','Everyone pays their own share'],
+ feel:[['😄','Heard',.68],['😌','Relieved',.78],['🤝','Included',.66],['🙂','Light',.78],['😎','In sync',.87],['🥳','Done',.96]]};
+function jgraph(){const W=1498,Hh=300,cw=(W+12)/6,xs=[0,1,2,3,4,5].map(k=>k*cw+cw/2-6),y=v=>40+(1-v)*(Hh-90);let g='';
+ xs.forEach(x=>g+=`<line x1="${x}" x2="${x}" y1="20" y2="${Hh-20}" stroke="#F1F1EE"/>`);
+ [['t',JT.feel,true],['r',JR.feel,false]].forEach(([k,pts,dash])=>{let d=`M${xs[0]},${y(pts[0][2])}`;for(let i=1;i<6;i++){const mx=(xs[i-1]+xs[i])/2;d+=` C${mx},${y(pts[i-1][2])} ${mx},${y(pts[i][2])} ${xs[i]},${y(pts[i][2])}`}
+  let p=`<g class="jl" data-k="${k}"><path d="${d}" fill="none" stroke="transparent" stroke-width="26"/><path d="${d}" fill="none" stroke="#0F0F0F" stroke-width="3" ${dash?'stroke-dasharray="8 7"':''}/>`;
+  pts.forEach(([e,l,v],i)=>{const up=dash?(i===0):(i!==0);const ty=up?y(v)-16:y(v)+30,ey=up?y(v)-42:y(v)+60;p+=`<circle cx="${xs[i]}" cy="${y(v)}" r="7" fill="${dash?'#fff':'#0F0F0F'}" stroke="#0F0F0F" stroke-width="2.5"/><text x="${xs[i]}" y="${ty}" text-anchor="middle" font-family="Inter" font-size="17" font-weight="500">${l}</text><text x="${xs[i]}" y="${ey}" text-anchor="middle" font-size="28" class="jem ${k}">${e}</text>`});
+  g+=p+'</g>'});
+ return `<svg viewBox="0 0 ${W} ${Hh}" width="100%" height="${Hh}" style="overflow:visible">${g}</svg>`}
+function journey(){return `<p class="cap" style="margin-top:56px">Journey map</p><h2 class="h" style="font-size:60px">Planning a trip,<em>today and expected.</em></h2>
+ <div class="jm" id="jm" data-j=""><div></div>${JST.map((s,k)=>`<div class="st"><span class="n">${k+1}</span>${s}</div>`).join('')}
+ <div></div><div class="keyrow"><button data-k="t"><svg width="36" height="8"><line x1="0" y1="4" x2="36" y2="4" stroke="#111" stroke-width="2.5" stroke-dasharray="7 6"/></svg>Today</button><button data-k="r"><svg width="36" height="8"><line x1="0" y1="4" x2="36" y2="4" stroke="#111" stroke-width="2.5"/></svg>Expected</button><span class="mut">Point at a line to see that day</span></div>
+ <div class="rl" style="padding-top:120px">How Aditi feels</div><div class="gr">${jgraph()}</div>
+ <div class="rl" id="jr1">What happens</div>${[0,1,2,3,4,5].map(k=>`<div class="cl" data-c="1">${JT.happens[k]}</div>`).join('')}
+ <div class="rl" id="jr2">Pain</div>${[0,1,2,3,4,5].map(k=>`<div class="cl" data-c="2">${JT.pain[k]}</div>`).join('')}
+ </div>${F('','',`data-jstep="r"`)}`}
+function jset(k){const jm=document.getElementById('jm');if(!jm)return;jm.dataset.j=k;const r=k==='r';
+ document.getElementById('jr1').textContent=r?'What the assistants do':'What happens';document.getElementById('jr2').textContent=r?'Expected goal':'Pain';
+ jm.querySelectorAll('.cl[data-c="1"]').forEach((c,i)=>c.innerHTML=r?`${JR.q[i].map(q=>`<span class="q">${q}</span>`).join('')}<div style="margin-top:6px">${JR.happens[i]}</div>`:`${JT.happens[i]}<div>${JT.plat[i].map(([n,c])=>`<span class="pf" style="display:inline-flex;margin:8px 10px 0 0"><i style="background:${c}"></i><b style="color:${c};font-weight:600">${n}</b></span>`).join('')}</div>`);
+ jm.querySelectorAll('.cl[data-c="2"]').forEach((c,i)=>{c.textContent=r?JR.goal[i]:JT.pain[i];c.classList.toggle('dk',r)});
+ jm.querySelectorAll('.keyrow button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
+function jwire(){const jm=document.getElementById('jm');if(!jm)return;jset('t');
+ jm.querySelectorAll('.jl,.keyrow button').forEach(n=>{const k=n.dataset.k;n.addEventListener('mouseenter',()=>jset(k));n.addEventListener('click',e=>{e.stopPropagation();jset(k)})})}
+
+/* swimlane: the flow across WhatsApp, Caravan and the assistants */
+function swim(){const L=[['WhatsApp','everyone'],['Caravan','the host'],['Own assistants','for their owner'],['Caravan','its own screens, optional']];
+ const C=[['Join',['Tap the invite','Pulls limits, privately','Join with owner’s rules','—']],['Plan',['Plan card: who’s on what','Splits travel, stay, food','Work in parallel','Your assistant’s log']],['Decide',['A poll for the rest','Two options that fit all','Vote and say why','Step in, change the ask']],['Book',['Approve your own share','Books once all say yes','Ask before holding','One itinerary']]];
+ return `<div class="sw"><div class="swc"><div class="swh"></div>${L.map(([a,b],i)=>`<div class="swl${i===1?' dk':''}"><b>${a}</b><small>${b}</small></div>`).join('')}</div>${C.map(([h,cells],k)=>F(`<div class="swc"><div class="swh"><span class="n">0${k+1}</span> ${h}</div>${cells.map((t,i)=>`<div class="swx${i===1?' dk':''}${t==='—'?' em':''}">${t==='—'?'':t}</div>`).join('')}</div>`)).join('')}</div>`}
+
+/* one slide per flow step: the person's face and a feeling bar that moves from how today feels to how this feels */
+const U=[
+{cap:'Step 1 · Start',h:'Aditi types one line.',em:'Caravan fetches the rest.',pt:'Nothing is read until she confirms.',sol:'Reduce logistics effort',img:'01b-fetch',clip:'flow/01-land.html?play=trip',p:'A',from:.25,to:.6,m0:'worry',m1:'smile',say:'“That was quick.”',foot:'Two channels, one trip: start in WhatsApp or in Caravan.',note:'Agent first: instead of Aditi typing her details, Caravan offers to pull dates, budget and must-haves from her calendar and finance apps. She can switch any off and answer that one herself.'},
+{cap:'Step 2 · Join',h:'One link,',em:'everyone’s in.',pt:'Friends join from one WhatsApp invite.',sol:'Maximise participation',img:'02-join',clip:'flow/05-waiting.html?play=nudge',p:'A',from:.2,to:.7,m0:'sad',m1:'happy',say:'“Everyone’s in. I didn’t ask twice.”',note:'Meera gets Aditi’s link in WhatsApp and joins in one tap. Caravan tracks who’s in and nudges the rest. It never sees Aditi’s contacts; she shares the link herself.'},
+{cap:'Step 3 · Bring an agent',h:'Bring your own,',em:'or let Caravan plan.',pt:'Others only ever see “working” or “done”.',sol:'Reduce logistics effort',img:'03-agent',clip:'flow/07-assistant.html?play=pick',p:'R',from:.4,to:.72,m0:'flat',m1:'smile',say:'“My Claude does my part.”',foot:'A new member joins from the WhatsApp invite link.',note:'Claude, Gemini or ChatGPT join with their owner’s rules. Rohan brings Claude, Meera brings Gemini. Kabir and Dev continue with Caravan.'},
+{cap:'Step 4 · Private limits',h:'Your limit,',em:'seen only by Caravan.',pt:'The group only sees “fits everyone”.',sol:'Budgets stay private',img:'04-limits',clip:'flow/02-allow.html?play=allow',p:'K',from:.15,to:.74,m0:'sad',m1:'smile',say:'“Nobody sees my number.”',note:'Budget, dates and must-haves come from your apps, for you to review. “Let Caravan fill it in” is the main button; answering yourself is the fallback. Kabir’s limit never reaches the group.'},
+{cap:'Step 5 · Split the work',h:'One goal,',em:'one task per agent.',pt:'One live plan shows who’s on what.',sol:'Stay informed',img:'05-split',clip:'flow/08-connected.html?play=search',p:'A',from:.22,to:.76,m0:'worry',m1:'smile',say:'“I can see who’s on what.”',note:'Caravan does dates and budget itself, gives Travel to Rohan’s Claude, Stay to Aditi’s and Food to Meera’s Gemini. The plan card in WhatsApp and the Plan tab in Caravan are the same plan.'},
+{cap:'Step 6 · Work',h:'Others see status.',em:'You see your own log.',pt:'Agents share only what you allow.',sol:'Stay informed',img:'06-work',clip:'screens/u-work.html?play=work',p:'M',from:.35,to:.78,m0:'flat',m1:'smile',say:'“Updates, not noise.”',note:'Rohan sees every step his Claude takes; everyone else sees “working on Travel”, then the result. Meera’s Gemini tells Caravan “vegetarian”, without her name.'},
+{cap:'Step 7 · Check in',h:'Nothing is committed',em:'without its owner.',pt:'Rohan’s Claude asks before holding seats.',sol:'Nothing booked without a yes',img:'07b-hold',clip:'screens/a-plan.html?play=hold',p:'R',from:.3,to:.75,m0:'worry',m1:'smile',say:'“It asked me first.”',note:'Holding is free; each person pays their own seat later. In Caravan anyone can open a task and step in: change the ask, hand it on, pause, or take it over.'},
+{cap:'Step 8 · Decide',h:'Agents vote for you.',em:'You can switch.',pt:'Two stays that fit everyone.',sol:'Fasten the decision loop',img:'08b-voted',clip:'screens/a-plan.html?play=vote',p:'K',from:.12,to:.82,m0:'sad',m1:'happy',say:'“My vote counted.”',note:'Rohan’s Claude votes B because he wanted a kitchen. People without an agent get one simple poll. If the vote is level, Aditi picks, or Caravan looks again.'},
+{cap:'Step 9 · Pay',h:'Ask only',em:'when money moves.',pt:'Each person approves only their own share.',sol:'Nothing paid without a yes',img:'09-pay',clip:'screens/u-pay.html?play=pay',p:'A',from:.1,to:.88,m0:'sad',m1:'happy',say:'“I only pay my share.”',note:'The one step that always asks. Nothing is charged until it’s booked. The group sees “4 of 6 paid”; amounts stay private. Only the payer’s own PIN moves money.'},
+{cap:'Booked',h:'One itinerary,',em:'for everyone.',pt:'The group sees “Goa is booked”.',sol:'One plan everyone is happy with',img:'10-booked',clip:'screens/u-booked.html?play=booked',p:'A',from:.16,to:.97,m0:'sad',m1:'happy',say:'“Booked, and nobody owes me.”',note:'Trains, stay and tables in one place, with tickets and booking IDs, the same in WhatsApp and in Caravan.'}];
+/* WhatsApp prototype state for each step; Play loads the step before and reveals this one */
+const PLAY='<svg viewBox="0 0 14 14"><path d="M3 1.5v11l9.5-5.5z"/></svg>Play',REPLAY='<svg viewBox="0 0 14 14"><path d="M7 2a5 5 0 1 0 5 5h-1.8A3.2 3.2 0 1 1 7 3.8V6l3.2-3.1L7 0z"/></svg>Replay';
+function wirePlay(){const bs=el.querySelectorAll('.playb');if(!bs.length)return;const wf=el.querySelector('iframe.waf'),af=el.querySelector('iframe.apf'),bw=el.querySelector('.playb[data-k=wa]');
+ /* the frames never keep focus: their focus() is a no-op and deck keys pressed inside them reach the deck */
+ const guard=f=>f.addEventListener('load',()=>{try{const w=f.contentWindow;w.HTMLElement.prototype.focus=function(){};w.addEventListener('keydown',onKey)}catch(e){}if(document.activeElement===f)f.blur();window.focus()});guard(wf);guard(af);
+ const back=()=>{try{const d=wf.contentDocument;d.activeElement&&d.activeElement.blur()}catch(e){}window.focus()};
+ /* WhatsApp: the live prototype opens on this step's moment, cropped to the bare screen; its button can be tapped in the phone or played from below */
+ const loadWA=play=>{wf.style.opacity=0;
+  wf.onload=()=>{const d=wf.contentDocument,w=wf.contentWindow,st=d.createElement('style');st.textContent='#wa,#wa>*,#wa>*>*{border-radius:0!important;box-shadow:none!important;border:0!important}';d.head.appendChild(st);back();
+   setTimeout(()=>{const r=d.getElementById('wa').getBoundingClientRect();wf.style.transform=`scale(${360/r.width}) translate(${-r.x}px,${-r.y}px)`;wf.style.opacity=1;back();if(play)setTimeout(()=>{w.postMessage({caravan:'tap'},'*');back()},700)},500)};
+  wf.src=`../prototype/chat.html?moment=${wf.dataset.m}&embed=wa&v=38`};
+ loadWA(false);
+ /* a tap inside the phone also turns its button to Replay */
+ waWatch=e=>{if(e.source!==wf.contentWindow)return;try{if(wf.contentWindow.MOMENT.done)bw.innerHTML=REPLAY}catch(x){}};
+ const playWA=()=>{let done=true;try{done=wf.contentWindow.MOMENT.done}catch(x){}if(done)loadWA(true);else{wf.contentWindow.postMessage({caravan:'tap'},'*');back()}};
+ const playApp=()=>{af.src=af.dataset.src};
+ bs.forEach(b=>{b.addEventListener('click',e=>{e.stopPropagation();b.blur();(b.dataset.k==='wa'?playWA:playApp)();b.innerHTML=REPLAY});b.addEventListener('keydown',e=>e.preventDefault())})}
+let waWatch=null;addEventListener('message',e=>{if(waWatch)waWatch(e)});
+const hue=v=>`hsl(${Math.round(v*130)},72%,${v>.6?40:46}%)`;
+
+const S=[];const N=[];const add=(html,note,cls)=>{S.push({h:html,c:cls||''});N.push(note)};
+
+/* 1 cover */
+add(()=>`<div class="split" style="grid-template-columns:1fr 560px"><div><p class="cap">Design showcase · Group AI assistants</p><h1 class="h" style="font-size:118px">Everyone’s own assistant,<em>one shared goal.</em></h1><p class="cap" style="margin-top:80px;font-size:22px">Gopi Bhatnagar · Product Design · December 2026</p></div><div class="art">${`<canvas class="orbc" width="840" height="1008" style="width:420px;height:504px" aria-label="Saffron halftone sphere, turning"></canvas>`}</div></div>`,
+'We start with the brief, then how I approached it, who it’s for, and only then the design.');
+
+/* 2 brief */
+add(()=>`<div class="split" style="grid-template-columns:1fr 860px"><div><p class="cap">The brief</p><h2 class="h" style="font-size:70px">A shared space,<em>for everyone’s assistant.</em></h2><div class="spot" style="margin-top:50px;display:flex;flex-direction:column;gap:14px;font-size:26px;line-height:1.3">${[['Shared space','one place for everyone'],['AI assistants','each acts only for its owner'],['Common goal','something the group must finish']].map(([t,d],i)=>F(`<div class="cn" style="display:flex;gap:16px;align-items:baseline"><span class="n" style="font-size:28px">0${i+1}</span><span><b style="font-weight:500">${t}</b> <span style="color:var(--ink3)">· ${d}</span></span></div>`,'',`data-hl="b${i+1}"`)).join('')}</div></div><div class="art">${briefMap()}</div></div>`,
+'The brief: a shared space where people bring their own AI assistants to reach a common goal. One primary screen, no onboarding, a high-fidelity interactive prototype of one end-to-end flow. It leaves the use case, audience, platform and level of autonomy open.');
+
+/* 3 approach, centred */
+add(()=>`<div class="center"><p class="cap">How I approached it</p><h2 class="h">Four steps,<em>before a single screen.</em></h2>${steps([['Dissect','Brief, flow, connections, market'],['Empathise','Persona, pains, journey'],['Define','Jobs, how might we, success'],['Design','Flow, rules, then the prototype']])}</div>`,
+'The order of this talk follows the order of the work, and matches the pages in Figma. Desk research and first-hand experience; no interviews yet.');
+
+/* 4 questions */
+add(()=>`<p class="cap" style="margin-top:110px">Dissecting the brief</p><h2 class="h">Four questions<em>behind the brief.</em></h2><div class="qt">${[['','The brief asks','What it really means'],['Q1','How do people add their assistants?','How someone joins, and what their assistant can see and do once it’s in'],['Q2','How do people and assistants interact?','Whether people and assistants share one thread or work in separate lanes'],['Q3','How do assistants coordinate?','How assistants split work, hand it off and settle disagreements, without burying people in chatter'],['Q4','How do people observe, guide and intervene?','People keep control: they watch, steer, and say yes before anything that matters happens']].map((r,k)=>k?F(`<div class="qr"><span class="n">${r[0]}</span><b>${r[1]}</b><span>${r[2]}</span></div>`):`<div class="qr hd"><span></span><span>${r[1]}</span><span>${r[2]}</span></div>`).join('')}</div>`,
+'Q1 is joining and permissions. Q2 is one thread or separate lanes. Q3 is coordination without chatter. Q4 is control. Each prototype step is tagged with the question it answers.');
+
+/* 5 flow */
+add(()=>`<p class="cap" style="margin-top:64px">Dissecting the brief</p><h2 class="h" style="font-size:60px">The brief<em>as one flow.</em></h2><img src="assets/brief-flow-hd.webp" alt="The brief as a swimlane: organiser, contributors, personal assistants, host assistant and the live plan" style="width:1680px;display:block;margin-top:30px;mix-blend-mode:multiply">`,
+'Before any use case. The organiser starts the space and sends a link. A and B join; A connects an assistant, B has none so the host helps directly. The host splits the goal into tasks, one per assistant, worked in parallel. When done, the host shares two options; the group agrees, or the host re-plans. Any time, anyone can watch the live plan and step in. Each step is tagged Q1–Q4.');
+
+/* 6 connections, side by side, lit one by one */
+add(()=>`<div class="split" style="grid-template-columns:1fr 1150px"><div><p class="cap">Who talks to whom</p><h2 class="h" style="font-size:68px">Seven kinds<em>of connection.</em></h2><div class="spot" style="margin-top:40px;display:flex;flex-direction:column;gap:12px;font-size:22px;line-height:1.3">${['Person A to Person B','Person B to own assistant','Person A to B’s assistant','Assistant to assistant','Host to everyone','Host to the plan','Assistant to services, after a yes'].map((t,i)=>F(`<div class="cn"><span class="n" style="font-size:24px;width:26px">${i+1}</span>${t}</div>`,'',`data-hl="${i+1}"`)).join('')}</div></div><div class="art">${connections()}</div></div>`,
+'As each connection is named, its line lights up. Someone else’s assistant answers only within its owner’s limits, so asking it something private gets a no or a range. If an owner is offline, their assistant queues anything new. Services are outside the space and are only reached after the owner says yes.');
+
+/* 7 market */
+add(()=>`<div class="split" style="grid-template-columns:560px 1fr"><div><p class="cap">Market analysis</p><h2 class="h" style="font-size:68px">The plumbing is arriving.<em>The human side isn’t.</em></h2>${F(`<p class="sup">Nobody brings everyone’s own assistant into one shared space. That empty corner is the opportunity.</p>`)}</div><div class="art">${mmap()}</div></div>`,
+'Agent-to-agent protocols like A2A and MCP make “bring your own” possible, but nobody has built the human surface where several people’s own assistants work together under each owner’s consent. Instinct is closest, but only with its own agents. Scores are on the next slide.');
+
+/* 8 market fit (was the appendix) */
+const MK=[['instinct','Instinct','Agents team up, one brand only',12],['fulcradynamics','Fulcra','Your context, any AI, no group',10],['salesforce','Agentforce, Teams, Notion','Agents owned by the company',8],['microsoft','Magentic-UI','Watch and steer, alone',8],['openai','ChatGPT','Shared spaces, built for work',7],['meta','Meta AI','One bot in your group chat',6],['x','Grok','Bots that read every message',5],['poe','Poe','Many models, one person',2]];
+add(()=>`<p class="cap" style="margin-top:80px">Market analysis</p><h2 class="h" style="font-size:60px">Fit to the brief,<em>out of 16.</em></h2><div class="mk"><div class="mr hd"><span></span><span>Who</span><span></span><span>Fit</span></div>${MK.map(([l,n,d,s],k)=>`<div class="mr"><img src="assets/logos/${l}.png" alt=""><b>${n}</b><span class="mut">${d}</span><div class="sc"><div class="bar"><i style="width:${s/16*100}%;background:${k<2?'var(--ink)':'var(--g3)'}"></i></div><em>${s}</em></div></div>`).join('')}</div>`,
+'Fit is scored 0–2 on eight things the brief needs: own assistant, group space, owner consent, private limits, status not chatter, ask before money, works in chat apps, consumer not work.');
+
+/* 13 persona with her feelings */
+add(()=>`<div class="split" style="grid-template-columns:1fr 520px"><div><p class="cap">Primary persona</p><h2 class="h">Aditi, 27.<em>The one who always plans.</em></h2>${F(`<p class="sup">Wants a trip everyone comes on, without doing all the work.</p>`)}${F(`<div style="margin-top:30px"><span class="feel"><i>🤩</i>Excited at the start</span><span class="feel"><i>😬</i>Unsure who can afford what</span><span class="feel"><i>😮‍💨</i>Drained by the end</span></div>`)}</div><div class="art">${face('A',440,'worry')}</div></div>`,
+'Product analyst, Bengaluru, five college friends. Pains: asks for replies all week; can’t tell who can afford what; pays for everyone, then has to ask for it back. Same persona as the Figma file; the name there is Ananya.');
+
+/* 8 the trip */
+add(()=>`<div class="split" style="grid-template-columns:1fr 520px"><div><p class="cap">Our pick: a group trip</p><h2 class="h">Five friends.<em>One trip to Goa.</em></h2><div class="pills spot">${[['📊','61% say the trip only happens because of them'],['⏳','4–5 days to agree one plan'],['🧰','6 tools, from polls to Splitwise'],['🤖','Each AI works for one person. None for the group.']].map(([e,t])=>F(`<div class="pill"><i>${e}</i>${t}</div>`)).join('')}</div></div><div class="art"><div class="chat"><div class="ch-hd">Goa gang 🏖🌴 <span class="mut" style="font-weight:400">· 5</span></div>${[['A','Goa in Feb? 🌴','smile'],['R','👀','flat'],['M','maybe? what’s the budget','worry'],['D','will check and tell','flat']].map(([l,t,m])=>`<div class="m"><div class="who">${face(l,50,m)}<span>${FACES[l].name}</span></div><p>${t}</p></div>`).join('')}<div class="seen">Seen by 5 · 3 replies · 4 days</div></div></div></div>`,
+'Aditi posts “Goa in Feb?”. A few reply; most go quiet. Everyone asks their own AI: plans that don’t connect. Nobody says what they can afford. 61% of people say the trip only happens because of them (Klook, 2026).');
+
+/* 14 people, each with a feeling */
+const PEOPLE=[['A','Aditi','The organiser','If I don’t plan it, it doesn’t happen.','worry'],['R','Rohan','Brings Claude','Let my Claude handle it.','smile'],['M','Meera','Vegetarian, Gemini','Just make sure I can eat there.','flat'],['K','Kabir','Tightest budget','I don’t want to be the one who says no.','flat'],['D','Dev','Joins late','Just tell me where to be.','flat']];
+add(()=>`<p class="cap" style="margin-top:110px">The people</p><h2 class="h">Five friends,<em>five ways in.</em></h2><div class="ppl">${PEOPLE.map(([i,n,r,q,m])=>F(`<div><div class="fc">${face(i,200,m)}</div><b>${n}</b><small>${r}</small><q>${q}</q></div>`)).join('')}</div>`,
+'Aditi organises and holds the money decisions; Rohan is her back-up. Rohan brings his own Claude. Meera is vegetarian and uses Gemini. Kabir has the tightest budget and no assistant. Dev joins late, WhatsApp only, Hindi voice notes.');
+
+/* 15 empathy map: Aditi in the middle, four quadrants around her */
+add(()=>`<p class="cap" style="margin-top:56px">Empathy map</p><h2 class="h" style="font-size:60px">What Aditi<em>thinks, hears, sees and does.</em></h2>
+<div class="emap"><svg class="x" width="1680" height="760"><line x1="0" y1="380" x2="1680" y2="380" stroke="#E6E6E1"/><line x1="660" y1="0" x2="660" y2="760" stroke="#E6E6E1"/><line x1="1020" y1="0" x2="1020" y2="760" stroke="#E6E6E1"/></svg>
+${F(`<h4>Think and feel <span>💭</span></h4><div class="bb qt2">“If I don’t plan it, it doesn’t happen.”</div><div class="bb">Worried someone quietly can’t afford it</div><div class="bb">Excited at the start, drained by the end</div>`,'q l')}
+<div class="mid">${face('A',300,'worry')}<b>Aditi</b><small>the organiser</small></div>
+${F(`<h4><span>👂</span> Hear</h4><div class="bb qt2">“Goa in Feb?” … then silence</div><div class="bb">“Anything works for me”</div><div class="bb">“I’ll pay you back later”</div>`,'q r')}
+${F(`<h4>See <span>👀</span></h4><div class="bb">Decisions lost in the WhatsApp chat</div><div class="bb">Plans that don’t connect</div><div class="bb">Polls nobody closes</div>`,'q l')}
+${F(`<h4><span>🗣️</span> Say and do</h4><div class="bb">Posts the idea, runs polls, follows up</div><div class="bb">Builds the itinerary by hand</div><div class="bb">Books and pays, then asks for it back</div>`,'q r')}
+</div>`,
+'From the empathy map in Figma (where she is called Ananya).');
+
+/* 16 pains and gains */
+add(()=>`<p class="cap" style="margin-top:110px">Pains and gains</p><h2 class="h">Six pains,<em>six needs.</em></h2><div class="pgr spot"><div class="r hd"><span></span><span>Pains</span><span></span><span></span><span>What are the needs</span></div>${[['Manual effort','Built by hand, app by app','Assistants draft the plan'],['Disconnected plans','Everyone plans alone','One plan everyone adds to'],['Decision loop','A week of back and forth','Two options, one quick vote'],['Scattered prices','Compared app by app','Best options side by side'],['Budget','Nobody says a number','Budgets stay private'],['Low participation','Quiet friends left out','Everyone has a say']].map(([t,p,g],i)=>F(`<div class="r"><span class="n" style="font-size:30px">0${i+1}</span><b>${t}</b><span class="pn2">${p}</span><span class="ar2">→</span><span class="gn2">${g}</span></div>`)).join('')}</div>`,
+'From the Figma pain table.');
+
+/* 17 journey map */
+add(()=>journey(),'Today: '+JT.happens.map((t,k)=>JST[k]+': '+t).join(' ')+' Expected: '+JR.happens.map((t,k)=>JST[k]+': '+t).join(' ')+' Lands on Today; press next for Expected; point at a line to switch.');
+
+/* 9 jobs */
+add(()=>`<p class="cap" style="margin-top:130px">Jobs to be done</p><h2 class="h">Four jobs,<em>one organiser.</em></h2><div class="spot" style="display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:70px">${[['🧳','Less legwork','Planned without doing it all'],['⚡','Faster decisions','One plan, little back and forth'],['🙋','Everyone heard','Every friend has a say'],['👀','Stay in the loop','Step in before anything is paid']].map(([e,t,s])=>F(`<div class="card"><span class="em2">${e}</span><b>${t}</b><span>${s}</span></div>`)).join('')}</div>`,
+'The four jobs from Define in Figma: reduce logistics effort; fasten the decision loop; maximise participation; stay informed. Every prototype step is tagged with the job it serves.');
+
+/* 10 how might we */
+add(()=>`<div class="center hmw"><p class="k">How might we</p><p class="main"><span>Let each contributor’s assistant do the planning and following up</span> <i class="g">for</i> <span>a trip organiser</span><i class="g">, in order to</i> <span>fast-track one plan everyone is happily aligned on</span>?</p>${F(`<p class="sub">Each contributor’s assistant helps with planning and following up.</p>`)}</div>`,
+'From Define in Figma. Smaller ones we designed for: follow up for the organiser; let people share limits as exact, a range or private; let anyone bring the assistant they already use; show one live plan; let owners set rules their assistant can’t cross; ask only when money is involved.');
+
+/* 11 success, centred */
+add(()=>`<div class="center"><p class="cap">What good looks like</p><h2 class="h">Faster, lighter,<em>still in control.</em></h2><div class="spot" style="display:grid;grid-template-columns:repeat(3,420px);gap:60px;margin-top:80px;text-align:center">${[['< 24 hrs','to agree one trip plan'],['−50%','effort for the organiser'],['90%','of first plans accepted']].map(([b,s])=>F(`<div class="card big" style="align-items:center"><b>${b}</b><span>${s}</span></div>`)).join('')}</div></div>`,
+'From Define in Figma: time to align drops from 4–5 days to under 24 hours; organiser effort drops by half; about 90% of first plans accepted, with about 10% overrides.');
+
+/* 12 who and rules */
+add(()=>`<p class="cap" style="margin-top:130px">Define</p><h2 class="h">Who, and<em>the rules we keep.</em></h2><div class="spot" style="display:grid;grid-template-columns:repeat(3,1fr);gap:50px;margin-top:70px">${[['Who we design for',['Friend groups of 3 or more','Aged 25–35, tier 1 and 2 cities','Mobile first']],['Guardrails',['Nothing booked or paid without the owner’s yes','Private data never reaches others','The host is neutral and keeps a record']],['What we’re betting on',['Assistants can reach their owner’s apps','People talk to their assistant every day','People trust their assistants']]].map(([t,l])=>F(`<div class="card"><b>${t}</b><ul class="bl">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`)).join('')}</div>`,
+'From Define in Figma: cohort, device, guardrails and hypotheses. If a bet fails, Caravan asks people directly; every flow works without a connected assistant.');
+
+/* 18 meet Caravan: the loader, full screen */
+add(()=>`<div class="ibg"></div><p class="intro">Introducing</p><iframe class="ldr" id="loader" data-src="../caravan-character/loader/index.html" title="Caravan by Sarvam" scrolling="no" tabindex="-1"></iframe>`,
+'Only now, the product. Caravan: a shared space where friends bring their own AI assistants to plan one trip. A caravan is a group of companions travelling together; each carries their own load, all move as one.','full');
+
+/* 19 the flow, as before */
+add(()=>`<p class="cap" style="margin-top:70px">The flow</p><h2 class="h" style="font-size:64px">One trip, across<em>four places.</em></h2>${swim()}`,
+'Nobody installs anything: WhatsApp alone can finish the trip. Caravan is the host in the middle; each assistant joins over A2A or MCP and sees only its owner’s information. Assistants never post in the group; Caravan posts status and outcomes. Caravan’s own screens are optional, for the live plan and your own assistant’s log. A change at any time goes back to Plan, and Caravan re-plans that task.');
+
+/* 20–29 prototype */
+U.forEach(u=>add(()=>`<div class="ui"><div><p class="cap">${u.cap}</p><h2 class="h">${u.h}<em>${u.em}</em></h2>${F(`<p class="sup">${u.pt}</p>`)}${F(`<div class="chip">${u.sol}</div>`)}</div>
+<div class="mood" data-from="${u.from}" data-to="${u.to}"><span class="lab">How ${FACES[u.p].name} feels</span><div class="tk"><i style="height:${u.from*100}%;background:${hue(u.from)}"></i></div><div class="fx"><div class="m0">${face(u.p,150,u.m0)}</div><div class="m1" style="opacity:0">${face(u.p,150,u.m1)}</div></div><span class="nmx">${FACES[u.p].name}</span><span class="say">${u.say}</span></div>
+<div class="stage"><div class="duo"><div class="tile"><span class="tag">WhatsApp</span><div class="scr wa"><iframe class="waf" data-m="${U.indexOf(u)+1}" title="WhatsApp, ${u.cap}" scrolling="no" tabindex="-1"></iframe></div><button class="playb" data-k="wa" type="button" tabindex="-1">${PLAY}</button></div><div class="tile"><span class="tag">Caravan</span><div class="scr"><iframe class="apf" src="../caravan-app/${u.clip}&noauto=1&at=start" data-src="../caravan-app/${u.clip}&noauto=1" title="Caravan, ${u.cap}" scrolling="no" tabindex="-1" loading="eager"></iframe></div><button class="playb" data-k="app" type="button" tabindex="-1">${PLAY}</button></div></div>${u.foot?`<p class="pfoot">${u.foot}</p>`:''}</div></div>`,u.note+' Screens are the live prototype at this moment. The bar starts at how this step feels today and moves to how it feels with Caravan.'));
+
+/* 30 six things */
+add(()=>`<div class="split"><div><p class="cap">Before we build</p><h2 class="h">Six things<em>to settle first.</em></h2><div class="grid2 spot">${[['📜','WhatsApp’s AI policy'],['👥','Posting in groups'],['🔑','Assistant sign-in'],['💳','UPI, one share each'],['🎨','Brand sign-off'],['🧑‍🤝‍🧑','A back-up organiser']].map(([e,t])=>F(`<div class="c"><i>${e}</i><b>${t}</b></div>`)).join('')}</div></div><div class="art"><canvas class="spin" width="840" height="920" style="width:420px;height:460px" aria-label="Halftone cubes, turning"></canvas></div></div>`,
+'One: WhatsApp bans general-purpose AI chatbots on its business platform; confirm a task-specific trip host is allowed. Two: if a business account can’t post in a group, Caravan runs 1-to-1s plus a shared link. Three: ChatGPT, Claude and Gemini each need an agent connection the user can authorise. Four: whether UPI can block one share per person. Five: Caravan’s look still needs brand sign-off. Six: who decides when the organiser is unreachable.');
+
+/* 31 thank you, as before, with the saffron Caravan */
+add(()=>`<div class="split" style="grid-template-columns:1fr 560px"><div><h2 class="h" style="font-size:128px">Thank you.<em>Questions?</em></h2><p class="nm" style="margin-top:50px">Each carries their own load. All move as one.</p></div><div class="art"><div data-cv="wave" data-facing="front" data-saffron="1" style="width:480px;height:440px"></div></div></div>`,'Thank you. Questions.');
+
+/* ---------- player: next reveals one item at a time ---------- */
+let i=0,step=0,chars=[],loopT=null,moodT=null,spinR=0;const fit=document.getElementById('fit'),el=document.getElementById('slide'),nt=document.getElementById('notes');
+const ALL=/[?&]all/.test(location.search);if(ALL)document.body.classList.add('all');
+const fitIt=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);fit.style.transform=`translate(-50%,-50%) scale(${k})`;fit.style.setProperty('--inv',1/k)};
+const frags=()=>[...el.querySelectorAll('.f')];
+function spot(){const f=frags();const cur=ALL?f.find(x=>x.dataset.hl):f.filter(x=>x.classList.contains('on')).pop();f.forEach(x=>x.classList.toggle('cur',x===cur));const k=cur&&cur.dataset.hl?cur.dataset.hl.split(','):[];el.querySelectorAll('.e').forEach(g=>g.classList.toggle('lit',k.includes(g.dataset.k)));
+ const js=f.filter(x=>x.dataset.jstep&&(ALL||x.classList.contains('on'))).pop();if(js)jset(js.dataset.jstep)}
+function wake(){chars.forEach(c=>{try{c.destroy()}catch(e){}});chars=[];clearInterval(loopT);clearTimeout(moodT);cancelAnimationFrame(spinR);const cv=el.querySelector('canvas.spin');if(cv)spinCubes(cv);const oc=el.querySelector('canvas.orbc');if(oc)spinOrb(oc);
+ if(window.Caravan)el.querySelectorAll('[data-cv]').forEach(h=>{try{const c=Caravan.create(h,Object.assign({tight:true,expr:h.dataset.cv,preset:'gentle',label:'Caravan, waving'},h.dataset.facing?{facing:h.dataset.facing}:{}));if(h.dataset.saffron&&c.okG)c.okG.style.display='none';chars.push(c)}catch(e){}});
+ const ld=document.getElementById('loader');if(ld)moodT=setTimeout(()=>{ld.src=ld.dataset.src},ALL?0:2400);
+ const md=el.querySelector('.mood');if(md){const fr=+md.dataset.from,to=+md.dataset.to,bar=md.querySelector('.tk i'),a=md.querySelector('.m0'),b=md.querySelector('.m1');const set=()=>{bar.style.height=to*100+'%';bar.style.background=hue(to);a.style.opacity=0;b.style.opacity=1};if(ALL)set();else moodT=setTimeout(set,700)}
+ jwire();wirePlay()}
+function render(){const s=S[i];el.className='slide'+(s.c?' '+s.c:'');el.innerHTML=s.h();step=0;nt.textContent=N[i]||'';
+ document.getElementById('cnt').textContent=`${i+1} / ${S.length}`;document.title=`${i+1}/${S.length} · Caravan · Design showcase (draft)`;
+ document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===S.length-1;history.replaceState(null,'','#'+(i+1));wake();spot()}
+const next=()=>{const f=frags();if(!ALL&&step<f.length){f[step++].classList.add('on');spot();return}if(i<S.length-1){i++;render()}};
+const prev=()=>{if(i>0){i--;render();frags().forEach(f=>f.classList.add('on'));step=frags().length;spot()}};
+document.getElementById('prev').onclick=prev;document.getElementById('next').onclick=next;
+document.getElementById('nb').onclick=()=>document.body.classList.toggle('shownotes');
+el.addEventListener('click',next);
+const onKey=e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}if(e.key==='ArrowLeft')prev();if(e.key==='n'||e.key==='N')document.body.classList.toggle('shownotes')};addEventListener('keydown',onKey);
+addEventListener('resize',fitIt);
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n>0&&n<=S.length&&n-1!==i){i=n-1;render()}});
+const h0=parseInt(location.hash.slice(1));if(h0>0&&h0<=S.length)i=h0-1;fitIt();render();
+}
+</script></body></html>

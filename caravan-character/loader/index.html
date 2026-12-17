@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caravan · loader</title>
+<link rel="icon" href="../mark-saffron.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../caravan.css?v=3">
+<script>
+  /* ?bg=saffron (brighter map) · ?bg=deep (in between) · default: dark saffron */
+  window.BG_SRC = 'assets/' + ({ saffron: 'bg-saffron', deep: 'bg-saffron-deep' }[new URLSearchParams(location.search).get('bg')] || 'bg-saffron-dark') + '.webp';
+</script>
+<style>
+/* Follows the Figma loader frame (449 × 292): the grass painting (recoloured saffron), white sans wordmark, "BY + logo" credit under it.
+   1fu = one frame unit. */
+:root{--fu:min(100vw / 449, 100vh / 292);--out:cubic-bezier(.16,1,.3,1);--inout:cubic-bezier(.65,0,.35,1)}
+html,body{margin:0;height:100%;overflow:hidden;background:#4A1700}
+body{font-family:"TASA Orbiter",system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+
+/* background: WebGL canvas with wind; the plain image is the fallback (no WebGL) */
+#wind,.bg{position:fixed;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s var(--out)}
+.bg{background:#6A2402 no-repeat;background-size:var(--bw) var(--bh);background-position:var(--bx) var(--by);display:none}
+.nogl .bg{display:block}.nogl #wind{display:none}
+.lit #wind,.lit .bg{opacity:1}
+
+/* the lockup: [character][wordmark] over [credit]; the whole lockup and the credit are centred on the screen */
+.lockup{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:auto auto;align-items:end;font-size:calc(66 * var(--fu))}
+.char-slot{grid-area:1/1;width:0;height:.72em;position:relative;transition:width 1.1s var(--out)}
+.char{position:absolute;left:0;bottom:-.035em;width:.8em;opacity:0;transform:translateX(-.45em);
+  filter:drop-shadow(0 .025em .05em rgba(40,10,0,.3))}
+/* no gloss on the character: hide caravan.js's white rim highlight */
+.char path[fill$="rim)"]{display:none}
+.wm{grid-area:1/2;margin:0;font-size:1em;font-weight:400;letter-spacing:-.035em;line-height:.8;white-space:nowrap}
+.wm .l{display:inline-block;opacity:0;transform:translateY(.14em);filter:blur(.04em)}
+
+.foot{grid-area:2/1/3/3;justify-self:center;position:relative;height:calc(14 * var(--fu));margin-top:calc(13 * var(--fu));display:grid;place-items:center}
+.by{grid-area:1/1;display:flex;align-items:baseline;gap:calc(5 * var(--fu));margin:0;opacity:0;transform:translateY(calc(3 * var(--fu)))}
+.by small{font-size:calc(8.4 * var(--fu));font-weight:600;letter-spacing:.08em;line-height:1}
+.logo{display:flex;align-items:baseline;gap:calc(3.6 * var(--fu))}
+.logo svg{width:calc(12 * var(--fu));height:calc(12 * var(--fu));display:block;transform:translateY(calc(2.4 * var(--fu)))}  /* centres the mark on the x-height */
+.logo span{font-size:calc(14 * var(--fu));font-weight:600;letter-spacing:-.025em;line-height:1}
+
+/* ---------- timeline: ease-out reveals, no bounce. ~2.7s to ready, ~3.6s settled ---------- */
+/* loading cue: once the word is in, a soft glint passes through the letters, left to right */
+.go .wm .l{animation:rise 1s var(--out) calc(.3s + var(--i) * .065s) forwards,glint .9s ease-in-out calc(1.3s + var(--i) * .07s) 1}
+@keyframes glint{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+.done .wm .l{opacity:1;transform:none;filter:none}
+.done .char-slot{width:.94em}
+/* the character glides in from the left once the word is complete */
+.done .char{animation:enter 1.1s var(--out) .1s forwards}
+@keyframes enter{to{opacity:1;transform:none}}
+.done .by{opacity:.95;transform:none;transition:opacity .7s var(--out) .45s,transform .7s var(--out) .45s}
+
+/* reduced motion: the finished lockup, still background */
+.still .wm .l,.still .by,.still .char{opacity:1!important;transform:none!important;filter:none!important;animation:none!important;transition:none!important}
+.still .char{filter:drop-shadow(0 .025em .05em rgba(40,10,0,.3))!important}
+.still .char-slot{width:.94em;transition:none}
+
+.replay{position:fixed;right:20px;bottom:20px;display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);background:rgba(60,18,0,.25);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:500 13px/1 "TASA Orbiter",system-ui,sans-serif;padding:9px 14px 9px 12px;border-radius:999px;cursor:pointer;opacity:0;transition:opacity .5s}
+.replay:hover{background:rgba(60,18,0,.4)}
+.replay:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.replay svg{width:14px;height:14px}
+.ready .replay{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<canvas id="wind" aria-hidden="true"></canvas>
+<div class="bg" aria-hidden="true"></div>
+<main class="lockup" id="stage">
+  <div class="char-slot" aria-hidden="true"><div class="char" id="char"></div></div>
+  <h1 class="wm" aria-label="Caravan"><span class="l" style="--i:0" aria-hidden="true">c</span><span class="l" style="--i:1" aria-hidden="true">a</span><span class="l" style="--i:2" aria-hidden="true">r</span><span class="l" style="--i:3" aria-hidden="true">a</span><span class="l" style="--i:4" aria-hidden="true">v</span><span class="l" style="--i:5" aria-hidden="true">a</span><span class="l" style="--i:6" aria-hidden="true">n</span></h1>
+  <div class="foot">
+    <p class="by"><small>BY</small><span class="logo" role="img" aria-label="Sarvam">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50.00,5.00 C34.76,11.51 25.24,32.01 28.72,36.50 Q43.04,32.43 50.00,36.50 Q56.96,32.43 71.28,36.50 C74.76,32.01 65.24,11.51 50.00,5.00 Z M78.93,15.53 C63.07,10.72 42.60,20.31 42.38,25.98 Q55.97,32.07 58.68,39.66 Q66.63,41.01 74.98,53.33 C80.53,52.13 86.42,30.31 78.93,15.53 Z M94.32,42.19 C85.26,28.31 63.41,22.50 59.60,26.70 Q66.10,40.10 63.29,47.66 Q68.51,53.80 66.99,68.61 C72.01,71.26 90.55,58.32 94.32,42.19 Z M88.97,72.50 C90.96,56.05 77.95,37.55 72.33,38.32 Q68.70,52.76 61.69,56.75 Q61.74,64.81 51.06,75.18 C53.20,80.43 75.72,82.44 88.97,72.50 Z M65.39,92.29 C77.49,80.96 79.41,58.43 74.61,55.41 Q62.55,64.13 54.62,62.69 Q49.47,68.89 34.62,69.97 C32.89,75.37 48.84,91.38 65.39,92.29 Z M34.61,92.29 C51.16,91.38 67.11,75.37 65.38,69.97 Q50.53,68.89 45.38,62.69 Q37.45,64.13 25.39,55.41 C20.59,58.43 22.51,80.96 34.61,92.29 Z M11.03,72.50 C24.28,82.44 46.80,80.43 48.94,75.18 Q38.26,64.81 38.31,56.75 Q31.30,52.76 27.67,38.32 C22.05,37.55 9.04,56.05 11.03,72.50 Z M5.68,42.19 C9.45,58.32 27.99,71.26 33.01,68.61 Q31.49,53.80 36.71,47.66 Q33.90,40.10 40.40,26.70 C36.59,22.50 14.74,28.31 5.68,42.19 Z M21.07,15.53 C13.58,30.31 19.47,52.13 25.02,53.33 Q33.37,41.01 41.32,39.66 Q44.03,32.07 57.62,25.98 C57.40,20.31 36.93,10.72 21.07,15.53 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M50,45 L55,50 L50,55 L45,50 Z" fill="currentColor"/></svg>
+      <span aria-hidden="true">sarvam</span></span></p>
+  </div>
+  <p class="sr" role="status" id="status">Loading Caravan</p>
+</main>
+<button class="replay" id="replay" type="button" aria-label="Replay the loader">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4"/><path d="M2.5 2.5v3.2h3.2"/></svg>
+  Replay
+</button>
+
+<script src="../caravan.js?v=3"></script>
+<script>
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const root = document.documentElement;
+
+/* ---------- background placement: the same crop of the painting as the Figma frame (image px 315–784 × 426–711) ---------- */
+const IW = 1308, IH = 736, CX = 315, CY = 426, CW = 469, CH = CW * 292 / 449;
+function placement (vw, vh) {
+  const fu = Math.min(vw / 449, vh / 292);
+  const s = Math.max(fu * 449 / CW, vw / IW, vh / IH);
+  let x = vw / 2 - (CX + CW / 2) * s, y = vh / 2 - (CY + CH / 2) * s;
+  x = Math.min(0, Math.max(vw - IW * s, x)); y = Math.min(0, Math.max(vh - IH * s, y));
+  return { x, y, w: IW * s, h: IH * s };
+}
+
+/* ---------- wind: a small WebGL shader. Gusts travel along the grass strokes (lower-left to upper-right),
+   a rolling wave bends the grass and gusts catch the light. Cheap: one texture, one pass. ---------- */
+const wind = (() => {
+  const cvs = document.getElementById('wind');
+  const gl = cvs.getContext('webgl', { antialias: false, alpha: false });
+  if (!gl) return null;
+  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs = `precision highp float;
+    uniform sampler2D tex;uniform vec2 res,off,isz;uniform float t,k;
+    float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+      return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+    void main(){
+      vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);
+      vec2 q=px/res.y, w=normalize(vec2(1.,-.62)), w2=vec2(-w.y,w.x);
+      float a=dot(q,w), c=dot(q,w2);
+      /* gusts travelling with the wind */
+      float g=n(vec2(a*1.4-t*.55,c*1.))*.65+n(vec2(a*3.-t*1.1,c*2.2))*.35;
+      g=smoothstep(.3,.9,g);
+      /* grass sway: a wave rolling across the field, bending the strokes, stronger inside a gust */
+      float sway=sin(a*14.-t*3.2+n(q*3.)*5.)*(.35+.65*g);
+      float fl=n(q*34.+w*t*2.4)-.5;
+      vec2 d=(w*sway+w2*sway*.25+w*fl*.5)*k*res.y*.007;
+      vec3 col=texture2D(tex,(px-d-off)/isz).rgb;
+      col*=1.+(g*.14+max(sway,0.)*.05*g)*k;
+      gl_FragColor=vec4(col,1.);
+    }`;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = {}; ['res', 'off', 'isz', 't', 'k'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
+  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+  [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(p => gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE));
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  let ready = false, raf = 0, t0 = performance.now();
+  const img = new Image();
+  const api = {
+    onload: null,
+    resize () {
+      const dpr = Math.min(devicePixelRatio || 1, 2), vw = innerWidth, vh = innerHeight;
+      cvs.width = Math.round(vw * dpr); cvs.height = Math.round(vh * dpr); gl.viewport(0, 0, cvs.width, cvs.height);
+      const p = placement(vw, vh);
+      gl.uniform2f(U.res, cvs.width, cvs.height); gl.uniform2f(U.off, p.x * dpr, p.y * dpr); gl.uniform2f(U.isz, p.w * dpr, p.h * dpr);
+      if (ready) api.draw(performance.now());
+    },
+    draw (now) {
+      gl.uniform1f(U.t, (now - t0) / 1000); gl.uniform1f(U.k, RM.matches ? 0 : 1);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    },
+    start () { cancelAnimationFrame(raf); const loop = now => { api.draw(now); raf = requestAnimationFrame(loop); }; if (RM.matches) api.draw(0); else raf = requestAnimationFrame(loop); }
+  };
+  img.onload = () => {
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+    ready = true; api.resize(); api.start(); api.onload && api.onload();
+  };
+  img.src = BG_SRC;
+  addEventListener('resize', api.resize);
+  return api;
+})();
+
+if (!wind) {                                    // fallback: the still painting
+  root.classList.add('nogl');
+  const bg = document.querySelector('.bg'); bg.style.backgroundImage = `url(${BG_SRC})`;
+  const fit = () => { const p = placement(innerWidth, innerHeight);
+    [['--bw', p.w], ['--bh', p.h], ['--bx', p.x], ['--by', p.y]].forEach(([k, v]) => root.style.setProperty(k, v + 'px')); };
+  fit(); addEventListener('resize', fit);
+}
+
+/* ---------- character: saffron, no gloss, calm (no bounce) ---------- */
+Caravan.HUES.flat = { body: ['#E25A00', '#F9730C', '#FA8526', '#FB9440'], core: '#E86000', pin: '#F9730C' };
+Caravan.EXPR.smile = Object.assign({}, Caravan.EXPR.happy, { kick: null, body: {} });   // happy eyes, no jump
+const cv = Caravan.create(document.getElementById('char'), { tight: true, hue: 'flat', expr: 'idle', preset: 'gentle', label: 'Caravan character' });
+
+/* ---------- timeline ---------- */
+const stage = document.getElementById('stage'), status = document.getElementById('status');
+let timers = [];
+const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+function play () {
+  timers.forEach(clearTimeout); timers = [];
+  stage.classList.remove('go', 'done', 'still'); root.classList.remove('ready');
+  status.textContent = 'Loading Caravan'; cv.expr('idle');
+  root.classList.add('lit');
+  if (RM.matches) { stage.classList.add('still', 'done'); root.classList.add('ready'); status.textContent = 'Caravan is ready'; return; }
+  void stage.offsetWidth;
+  stage.classList.add('go');                                     // wordmark rises in, letter by letter, then a glint passes through it
+  at(2700, () => { stage.classList.add('done'); stage.classList.remove('go'); status.textContent = 'Caravan is ready'; }); // loaded
+  at(3300, () => cv.expr('smile'));                              // character arrives and smiles
+  at(4600, () => { cv.expr('idle'); root.classList.add('ready'); });  // settles into blinking idle
+}
+document.getElementById('replay').onclick = play;
+RM.addEventListener && RM.addEventListener('change', () => { wind && wind.start(); play(); });
+Promise.all([document.fonts.ready, new Promise(r => { if (!wind) r(); else wind.onload = r; })]).then(play);
+</script>
+</body>
+</html>
